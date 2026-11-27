@@ -1,0 +1,12 @@
+{
+  "name": "Kevcargo",
+  "short_name": "Kevcargo",
+  "description": "Puzzle de caisses au port de Brumelune.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1b2340",
+  "theme_color": "#1b2340",
+  "lang": "fr",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

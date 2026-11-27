@@ -1,0 +1,200 @@
+[
+ {
+  "world": 1,
+  "rows": [
+   "########",
+   "#      #",
+   "# @ $ .#",
+   "#      #",
+   "########"
+  ],
+  "optimal": "RRR",
+  "pushes": 2,
+  "hand": true,
+  "score": 20.6
+ },
+ {
+  "world": 1,
+  "rows": [
+   ",#######",
+   "##  .  #",
+   "#  $#$ #",
+   "# @  . #",
+   "########"
+  ],
+  "optimal": "RULURDDRRRUULD",
+  "pushes": 3,
+  "hand": true,
+  "score": 40.86710343908536
+ },
+ {
+  "world": 1,
+  "rows": [
+   "#######",
+   "#  #@##",
+   "# . $##",
+   "#.   ##",
+   "#  $  #",
+   "# #   #",
+   "#######"
+  ],
+  "optimal": "DLDLDRDRRULDLULUURRDLDDRRULDLUULRRUL",
+  "pushes": 11,
+  "hand": false,
+  "score": 86.92067178682557
+ },
+ {
+  "world": 1,
+  "rows": [
+   "#######",
+   "###@ ##",
+   "# .$ ##",
+   "# #.  #",
+   "# $   #",
+   "##  ###",
+   "#######"
+  ],
+  "optimal": "DLLDDRRUDLLUURRDRRDLULUURDLLLDDRDRUUDRRULUL",
+  "pushes": 11,
+  "hand": false,
+  "score": 87.35799629735074
+ },
+ {
+  "world": 1,
+  "rows": [
+   "########",
+   "# # #  #",
+   "# . @  #",
+   "#   $$ #",
+   "# ## # #",
+   "#   .###",
+   "########"
+  ],
+  "optimal": "DURRDLLULLDLDDRRRUULULLDRRURDDURRULLL",
+  "pushes": 14,
+  "hand": false,
+  "score": 91.31818506828503
+ },
+ {
+  "world": 1,
+  "rows": [
+   "########",
+   "#.   ###",
+   "## #$ ##",
+   "## @$  #",
+   "#   $  #",
+   "#.   ###",
+   "##.#####",
+   "########"
+  ],
+  "optimal": "RLLUURRDRDLLRUULLDDDDRRUULLUURRDRDLRRDLLULDRDLLUUUDRRUULL",
+  "pushes": 21,
+  "hand": false,
+  "score": 129.2423123103918
+ },
+ {
+  "world": 1,
+  "rows": [
+   "########",
+   "##.#  .#",
+   "# .#   #",
+   "#  @  ##",
+   "## $$  #",
+   "##  $# #",
+   "####   #",
+   "########"
+  ],
+  "optimal": "DURRDLRRDDLLUUULLDDRURULDLUUDRRRUULDDRDLRRDDLLUULDLUURRDRUULUR",
+  "pushes": 22,
+  "hand": false,
+  "score": 132.2244447433525
+ },
+ {
+  "world": 1,
+  "rows": [
+   "#########",
+   "###   ###",
+   "# .  @  #",
+   "# $ $$. #",
+   "## ## # #",
+   "#  .   ##",
+   "#   #####",
+   "#########"
+  ],
+  "optimal": "DULLDRRULLLLDRDDRRRUULLRRDDLLLUULURRURRDDURRDLLUULLDDLDDRRRUULLULDDUURURRDLLDRRDDLLDLLUR",
+  "pushes": 25,
+  "hand": false,
+  "score": 158.745460621977
+ },
+ {
+  "world": 1,
+  "rows": [
+   "#########",
+   "####    #",
+   "#.   .  #",
+   "# .##   #",
+   "## #  ###",
+   "## # # ##",
+   "##$$ $@##",
+   "##    ###",
+   "#########"
+  ],
+  "optimal": "LDLLLUUUULURRRRLLLDDDDDRRULDLUUUULURRRURRDLDDLDURUURRDLULLLLDDDDDRRRULUURUDLDDLDLUUU",
+  "pushes": 31,
+  "hand": false,
+  "score": 162.88786168090473
+ },
+ {
+  "world": 1,
+  "rows": [
+   "#########",
+   "#   # .##",
+   "#..$#  ##",
+   "##      #",
+   "#   #$  #",
+   "##$ #@# #",
+   "##  #####",
+   "#########"
+  ],
+  "optimal": "UULLLUURDLDDRDDLUUURUULLDRURDDRRDRRULLLLDLURULDRRRRUULDRDLLLDLDDRUULURRRDRUU",
+  "pushes": 31,
+  "hand": false,
+  "score": 163.20599026952587
+ },
+ {
+  "world": 1,
+  "rows": [
+   "#########",
+   "# . .   #",
+   "# $### ##",
+   "#.  #  ##",
+   "# $# # ##",
+   "#$      #",
+   "#   #$ .#",
+   "#####@###",
+   "#########"
+  ],
+  "optimal": "URULLLDLLURRLLUURDLDDRRURRDRRULUUUULLLLDDLDDDRRURRLLDLLUUURUULDDUURRRRRDDDDLDRULLLDLLURUULUURRRRRDDDDLLLDLLUURUULURRLDDDLDDRUUUU",
+  "pushes": 32,
+  "hand": false,
+  "score": 202.481115401616
+ },
+ {
+  "world": 1,
+  "rows": [
+   "##########",
+   "#  ##  ###",
+   "## ##  ###",
+   "## ##. ###",
+   "#@$  .$$ #",
+   "##.##  # #",
+   "#  *   # #",
+   "#   #    #",
+   "##########"
+  ],
+  "optimal": "RDDRRRURUDLDDRRRUUULLULDDURRRDDDLLUUDDRRUUULLULDRDDLLLDLLURUURRRRDDLLLDLURRRRUULDRDDRRUUULLULUURDDLDRDDLUUDDLRDRRRUUULL",
+  "pushes": 37,
+  "hand": false,
+  "score": 224.84604913437317
+ }
+]

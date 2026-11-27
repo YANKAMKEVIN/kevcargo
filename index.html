@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#1b2340" />
+  <meta name="description" content="Kevcargo : puzzle de caisses au port de Brumelune. 60 quais, glace, eau et écluses. Jouable au doigt et au clavier." />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Kevcargo</title>
+</head>
+<body data-ecran="titre" data-monde="1">
+  <canvas id="decor" aria-hidden="true"></canvas>
+  <div id="decor-art" aria-hidden="true"></div>
+  <main id="app">
+    <section id="titre" class="ecran actif" aria-label="Titre"></section>
+    <section id="mondes" class="ecran" aria-label="Mondes"></section>
+    <section id="quais" class="ecran" aria-label="Quais"></section>
+    <section id="jeu" class="ecran" aria-label="Partie">
+      <header class="hud">
+        <button id="btn-retour-jeu" class="btn btn-icone" aria-label="Retour aux quais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="hud-centre">
+          <h2 id="hud-titre">1-1</h2>
+          <p id="hud-record"></p>
+        </div>
+        <button id="btn-reglages-jeu" class="btn btn-icone" aria-label="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="compteurs" aria-live="polite">
+        <span><b id="hud-pas">0</b> pas</span>
+        <span><b id="hud-poussees">0</b> poussées</span>
+        <span class="lanternes"><b id="hud-lanternes">0/0</b> lanternes</span>
+      </div>
+      <canvas id="plateau" aria-label="Plateau de jeu : glisse ou touche une case pour te déplacer"></canvas>
+      <div class="croix" aria-label="Flèches">
+        <button class="btn btn-icone" data-dir="U" aria-label="Haut"><svg viewBox="0 0 24 24"><path d="M12 5l7 8H5z" fill="currentColor"/></svg></button>
+        <button class="btn btn-icone" data-dir="L" aria-label="Gauche"><svg viewBox="0 0 24 24" style="transform:rotate(-90deg)"><path d="M12 5l7 8H5z" fill="currentColor"/></svg></button>
+        <button class="btn btn-icone" data-dir="D" aria-label="Bas"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M12 5l7 8H5z" fill="currentColor"/></svg></button>
+        <button class="btn btn-icone" data-dir="R" aria-label="Droite"><svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><path d="M12 5l7 8H5z" fill="currentColor"/></svg></button>
+      </div>
+      <footer class="barre">
+        <button id="btn-annuler" class="btn btn-outil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H4V2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 7.5A8.5 8.5 0 1 1 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Annuler</span></button>
+        <button id="btn-recommencer" class="btn btn-outil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Recommencer</span></button>
+        <button id="btn-indice" class="btn btn-outil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Indice</span></button>
+      </footer>
+    </section>
+  </main>
+  <div id="modal" class="modal" aria-live="polite"></div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
