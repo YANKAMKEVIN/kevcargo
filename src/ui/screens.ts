@@ -1,5 +1,6 @@
 import { levelsOfWorld } from '../data/levels';
 import type { LevelDef } from '../data/levels';
+import { artUrl } from '../data/art';
 import { WORLDS } from '../data/worlds';
 import { completedIn, levelUnlocked, MAX_STARS, totalStars, WORLD_UNLOCK, worldUnlocked } from '../meta/progress';
 import type { SaveData } from '../save/schema';
@@ -40,7 +41,7 @@ export function renderWorlds(root: HTMLElement, save: SaveData, cb: ScreenCallba
     return h('button', {
       class: `carte-monde${open ? '' : ' verrou'}`,
       'data-carte': w.id,
-      style: `--ciel1:${w.palette.sky[0]};--ciel2:${w.palette.sky[1]};--accent:${w.palette.accent}`,
+      style: `--ciel1:${w.palette.sky[0]};--ciel2:${w.palette.sky[1]};--accent:${w.palette.accent}${artUrl(`monde${w.id}`) ? `;--art:url(${artUrl(`monde${w.id}`)})` : ''}`,
       disabled: !open,
       onclick: () => open && cb.openWorld(w.id),
     },

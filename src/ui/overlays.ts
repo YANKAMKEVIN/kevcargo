@@ -1,5 +1,6 @@
 import type { WorldDef } from '../data/worlds';
 import type { Settings } from '../save/schema';
+import { artUrl } from '../data/art';
 import { $, h, starsHtml } from './dom';
 
 function modal(): HTMLElement {
@@ -107,6 +108,7 @@ export function showSettings(s: Settings, onChange: (s: Settings) => void, onRes
 
 export function showEnding(stars: number, max: number, onClose: () => void): void {
   open(h('div', { class: 'carte carte-fin', role: 'dialog', 'aria-labelledby': 'fin-titre' },
+    artUrl('fin') ? h('img', { class: 'fin-image', src: artUrl('fin') ?? '', alt: 'Le cargo s’éloigne à l’aube, salué par Kev' }) : null,
     h('p', { class: 'carte-sur' }, '6 h 02 · l’aube'),
     h('h2', { id: 'fin-titre' }, 'Le cargo largue les amarres'),
     h('p', {}, 'Toutes les lanternes brillent. Le port de Brumelune te salue d’un long coup de corne.'),
