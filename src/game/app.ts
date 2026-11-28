@@ -316,6 +316,7 @@ export class App {
       solution: (id: string) => LEVEL_BY_ID.get(id)?.optimal ?? '',
       save: () => this.save,
       cellCenter: (cell: number) => this.renderer.cellCenter(cell),
+      start: (id: string) => { const d = LEVEL_BY_ID.get(id); if (d) this.startLevel(d); },
     };
   }
 }

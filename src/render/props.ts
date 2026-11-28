@@ -5,11 +5,16 @@ import { hash, rgba, roundRect, shade, softShadow } from './painter';
 /** Eau ouverte : fond profond + rides animées. */
 export function drawWater(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, pal: Palette, t: number, seed: number): void {
   const g = ctx.createLinearGradient(x, y, x, y + s);
-  g.addColorStop(0, shade(pal.sea, -0.25));
-  g.addColorStop(1, shade(pal.sea, 0.05));
+  g.addColorStop(0, shade(pal.sea, -0.05));
+  g.addColorStop(1, shade(pal.sea, 0.3));
   ctx.fillStyle = g;
   ctx.fillRect(x, y, s, s);
-  ctx.strokeStyle = 'rgba(200,240,255,0.22)';
+  // ombre du bord de quai et liseré d'écume
+  ctx.fillStyle = 'rgba(0,10,20,0.35)';
+  ctx.fillRect(x, y, s, s * 0.14);
+  ctx.fillStyle = 'rgba(230,250,255,0.18)';
+  ctx.fillRect(x, y + s * 0.14, s, Math.max(1, s * 0.03));
+  ctx.strokeStyle = 'rgba(210,245,255,0.4)';
   ctx.lineWidth = Math.max(1, s * 0.025);
   ctx.beginPath();
   for (let k = 0; k < 3; k++) {
@@ -56,16 +61,21 @@ export function drawGoal(ctx: CanvasRenderingContext2D, x: number, y: number, s:
   g.addColorStop(1, rgba(pal.glow, 0));
   ctx.fillStyle = g;
   ctx.fillRect(x, y, s, s);
-  ctx.strokeStyle = rgba(pal.accent, lit ? 0.95 : 0.75);
-  ctx.lineWidth = s * 0.05;
+  ctx.strokeStyle = 'rgba(20,14,30,0.35)';
+  ctx.lineWidth = s * 0.1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, s * 0.3, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = rgba(pal.accent, lit ? 1 : 0.9);
+  ctx.lineWidth = s * 0.055;
   ctx.setLineDash([s * 0.09, s * 0.06]);
   ctx.beginPath();
   ctx.arc(cx, cy, s * 0.3, t * 0.4, t * 0.4 + Math.PI * 2);
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = rgba(pal.accent, 0.9);
+  ctx.fillStyle = rgba(pal.accent, 0.95);
   ctx.beginPath();
-  ctx.arc(cx, cy, s * 0.08, 0, Math.PI * 2);
+  ctx.arc(cx, cy, s * 0.1, 0, Math.PI * 2);
   ctx.fill();
 }
 

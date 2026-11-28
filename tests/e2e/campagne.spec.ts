@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import './types';
 
 test('campagne complète : les 60 quais joués dans le vrai jeu, du premier à l’aube', async ({ page }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(900_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/');
