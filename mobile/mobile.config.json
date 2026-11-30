@@ -1,0 +1,8 @@
+{
+  "$comment": "Kit mobile : source de l'icône = l'illustration de l'écran titre (public/assets/titre.webp), recadrée sur le docker qui pousse sa caisse. appId et nom : capacitor.config.json.",
+  "icon": {
+    "background": "public/assets/titre.webp",
+    "backgroundCrop": { "left": 690, "top": 300, "width": 600, "height": 600 },
+    "color": "#1b2340"
+  }
+}

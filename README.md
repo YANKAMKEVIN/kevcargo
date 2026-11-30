@@ -24,6 +24,20 @@ Chaque quai est **prouvé soluble** : un solveur (recherche en largeur, optimale
 - Téléphone : glisse pour faire un pas, touche une case pour y marcher, touche une caisse voisine pour la pousser. Flèches à l’écran en option.
 - Annulation illimitée. L’indice montre les prochains pas (deux étoiles au plus).
 
+## Appli Android
+
+L'APK se télécharge depuis le téléphone : <https://github.com/yankamkevin/kevcargo/releases/latest/download/kevcargo.apk> (l'ouvrir, puis autoriser l'installation).
+
+- Plein écran, écran toujours allumé, icône et écran de démarrage tirés des illustrations du jeu (le docker qui pousse sa caisse).
+- Bouton retour :
+  - il referme d'abord la fenêtre ouverte (leçon, quai réussi, réglages) ;
+  - dans un quai, il ramène à la liste des quais, puis aux quais du port, puis au titre ;
+  - au titre, il quitte l'appli.
+- Quand l'appli passe derrière, le son se coupe et la progression est enregistrée.
+- Tout est embarqué, polices comprises, sans service worker : l'appli marche hors ligne.
+
+La CI (`.github/workflows/android.yml`) construit l'APK, le fait jouer au doigt sur un émulateur Android (`e2e/android.mjs` : premier quai résolu en glissant le doigt, bouton retour, arrière-plan, paysage) puis le publie dans les Releases à chaque fusion. Signature : secrets `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD`, créés par `bash mobile/creer-cle.sh`.
+
 ## Technique
 
 - TypeScript strict, Vite, aucun framework ; rendu Canvas 2D avec couches statiques en cache (perf mobile), sons synthétisés en WebAudio.
