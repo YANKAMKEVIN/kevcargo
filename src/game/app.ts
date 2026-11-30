@@ -20,6 +20,7 @@ import { closeModal, isModalOpen, showEnding, showIntro, showSettings, showWin, 
 import { renderLevels, renderTitle, renderWorlds } from '../ui/screens';
 import type { ScreenCallbacks } from '../ui/screens';
 import { Session } from './session';
+import type { ActionRetour, EtatRetour } from '../native/retour';
 
 type Screen = 'titre' | 'mondes' | 'quais' | 'jeu';
 
@@ -132,6 +133,21 @@ export class App {
       el.classList.add('charge');
     };
     img.src = url;
+  }
+
+  /** Ce que voit le joueur (bouton retour du téléphone). */
+  etatRetour(): EtatRetour { return { ecran: this.screen, fenetre: isModalOpen() }; }
+
+  /** Applique l'action du bouton retour (sauf « quitter ») : comme le bouton « Retour » de l'écran. */
+  retour(a: Exclude<ActionRetour, 'quitter'>): void {
+    if (a === 'fermer') closeModal();
+    else this.back();
+  }
+
+  /** L'appli passe derrière (true) ou revient (false) : son coupé, progression enregistrée. */
+  veille(active: boolean): void {
+    this.audio.suspend(active);
+    if (active) this.persist();
   }
 
   private back(): void {

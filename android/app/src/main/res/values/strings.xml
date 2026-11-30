@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KEVCARGO</string>
+    <string name="title_activity_main">KEVCARGO</string>
+    <string name="package_name">dev.kevin.kevcargo</string>
+    <string name="custom_url_scheme">dev.kevin.kevcargo</string>
+</resources>

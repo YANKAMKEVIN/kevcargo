@@ -7,6 +7,7 @@ import './ui/styles.css';
 import { App } from './game/app';
 import type { KeyValueStore } from './save/save';
 import { memoryStore } from './save/save';
+import { initNatif, isNative } from './native/natif';
 
 function storage(): KeyValueStore {
   try {
@@ -22,6 +23,9 @@ function storage(): KeyValueStore {
 const app = new App(storage());
 (window as unknown as { __kevcargo: ReturnType<App['debug']> }).__kevcargo = app.debug();
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+initNatif(app);
+
+// Dans l'appli Android, les fichiers sont déjà embarqués : pas de service worker.
+if ('serviceWorker' in navigator && import.meta.env.PROD && !isNative()) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));
 }
