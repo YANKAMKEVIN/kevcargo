@@ -108,10 +108,10 @@ class AppJourneyTest {
         val nodes = onAllNodes(hasClickAction()).fetchSemanticsNodes()
         assertTrue(nodes.isNotEmpty(), "aucune cible sur $screen")
         for (n in nodes) {
-            val b = n.boundsInRoot
+            // Taille de mise en page, pas la partie visible : une carte peut dépasser du bas d'une liste.
             val tag = n.config.getOrNull(SemanticsProperties.TestTag)
-            assertTrue(b.width / density.density >= MIN_TARGET, "$screen : cible $tag large de ${b.width}")
-            assertTrue(b.height / density.density >= MIN_TARGET, "$screen : cible $tag haute de ${b.height}")
+            assertTrue(n.size.width / density.density >= MIN_TARGET, "$screen : cible $tag large de ${n.size.width}")
+            assertTrue(n.size.height / density.density >= MIN_TARGET, "$screen : cible $tag haute de ${n.size.height}")
         }
     }
 
