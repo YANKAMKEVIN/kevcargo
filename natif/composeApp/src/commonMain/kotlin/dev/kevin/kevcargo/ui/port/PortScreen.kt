@@ -127,10 +127,11 @@ private fun Stamp(stamp: StampUiState) {
         modifier =
             Modifier
                 .width(Dimens.stamp + Spacing.xl)
+                .testTag("tampon-${stamp.rank}")
                 .clearAndSetSemantics {
                     contentDescription = stamp.destination
                     stateDescription = state
-                }.testTag("tampon-${stamp.rank}"),
+                },
     ) {
         Box(
             Modifier
