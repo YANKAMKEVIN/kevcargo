@@ -274,7 +274,7 @@ export class App {
       else this.audio.play('pousse');
     } else this.audio.play('pas');
     const after = goalsCovered(lv, r.state);
-    if (after > before) this.audio.play('lanterne', after);
+    if (after > before) { this.audio.play('lanterne', after); window.setTimeout(() => this.vibrate(25), 120); }
     if (gatesOpen(lv, r.state) !== openBefore) this.audio.play('vanne');
     this.refreshHud();
     if (s.solved) this.win();
@@ -332,6 +332,7 @@ export class App {
       solution: (id: string) => LEVEL_BY_ID.get(id)?.optimal ?? '',
       save: () => this.save,
       cellCenter: (cell: number) => this.renderer.cellCenter(cell),
+      lit: () => this.renderer.litCount(),
       start: (id: string) => { const d = LEVEL_BY_ID.get(id); if (d) this.startLevel(d); },
     };
   }
