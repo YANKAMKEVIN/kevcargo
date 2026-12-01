@@ -6,6 +6,7 @@ import type { MoveResult } from '../sim/rules';
 import { gatesOpen } from '../sim/state';
 import type { GameState } from '../sim/state';
 import { drawContainer, drawIceCrate, drawPlanks, drawWallBlock, drawWoodCrate, rgba } from './painter';
+import { bloom, dawnLift, drawRing, NightLayer, nightDepth, type Light } from './lighting';
 import { Particles } from './particles';
 import { drawDocker, drawGate, drawGoal, drawPlate, drawPontoon, drawWater } from './props';
 
@@ -47,6 +48,10 @@ export class BoardRenderer {
   private cheerAt = 0;
   private shakeUntil = 0;
   readonly particles = new Particles();
+  private readonly night = new NightLayer();
+  /** Lanternes allumées (case → instant où la caisse s'y est posée). */
+  private litSince = new Map<number, number>();
+  private rings: { cell: number; at: number }[] = [];
   reducedMotion = false;
   private hint: { dirs: Dir[]; at: number } | null = null;
 
@@ -164,6 +169,10 @@ export class BoardRenderer {
     const lv = this.def?.level;
     if (lv) for (const wc of lv.waterCells) if (state.filled & (1 << (lv.waterBit[wc] ?? 0))) this.pontoons.set(wc, -1e9);
     this.gateVis = lv && gatesOpen(lv, state) ? 1 : 0;
+    // Lanternes déjà couvertes : allumées sans éclat (départ, annulation).
+    this.litSince.clear();
+    this.rings = [];
+    if (lv) for (const c of state.crates) if (lv.goal[c.pos]) this.litSince.set(c.pos, -1e9);
   }
 
   /** Anime un pas joué. */
@@ -273,6 +282,52 @@ export class BoardRenderer {
     return false;
   }
 
+  /** Voile de nuit percé par la lanterne de Kev et celles du quai ; éclat quand une lanterne s'allume. */
+  private drawNight(ctx: CanvasRenderingContext2D, now: number, px: number, py: number, litCells: Set<number>): void {
+    const def = this.def;
+    const pal = this.pal;
+    if (!def || !pal) return;
+    const s = this.s;
+    const at = (cx: number, cy: number) => ({ x: this.ox + (cx + 0.5) * s, y: this.oy + (cy + 0.5) * s });
+    for (const g of def.level.goals) {
+      if (litCells.has(g)) {
+        if (!this.litSince.has(g)) {
+          this.litSince.set(g, now);
+          this.rings.push({ cell: g, at: now });
+          this.dust(g, pal.accent, 12, 'etincelle');
+        }
+      } else this.litSince.delete(g);
+    }
+    const lights: Light[] = [];
+    const kev = at(px, py);
+    lights.push({ x: kev.x, y: kev.y - s * 0.2, r: s * 1.9, power: 0.85, warmth: 0.3 });
+    for (const g of def.level.goals) {
+      const p = at(this.cx(g), this.cy(g));
+      const since = this.litSince.get(g);
+      if (since === undefined) {
+        const pulse = (Math.sin(now / 420 + g) + 1) / 2;
+        lights.push({ ...p, r: s * 0.95, power: 0.5 + pulse * 0.15, warmth: 0.2 });
+      } else {
+        const b = bloom(now - since, this.reducedMotion);
+        lights.push({ ...p, r: s * (1.2 + 1.5 * b), power: 1, warmth: Math.min(1, 0.8 * b) });
+      }
+    }
+    const depth = nightDepth(def.world) * (this.cheerAt ? dawnLift(now - this.cheerAt) : 1);
+    const W = this.canvas.width / this.dpr;
+    const H = this.canvas.height / this.dpr;
+    this.night.draw(ctx, W, H, depth, lights, pal.glow);
+    if (this.reducedMotion) { this.rings = []; return; }
+    this.rings = this.rings.filter((r) => {
+      const p = at(this.cx(r.cell), this.cy(r.cell));
+      return drawRing(ctx, p.x, p.y, s, now - r.at, pal.accent);
+    });
+  }
+
+  /** Lanternes allumées en ce moment (tests). */
+  litCount(): number {
+    return this.litSince.size;
+  }
+
   frame(now: number, dt: number): void {
     const def = this.def;
     const pal = this.pal;
@@ -304,6 +359,7 @@ export class BoardRenderer {
     for (const p of lv.plates) drawPlate(ctx, (p % w) * s, Math.floor(p / w) * s, s, occupied.has(p) || st.player === p, pal);
     // rangées de l'arrière vers l'avant
     const ents: { y: number; draw: () => void }[] = [];
+    const litCells = new Set<number>();
     for (const cv of this.crates.values()) {
       const k = easeOutCubic(clamp((now - cv.t0) / cv.dur, 0, 1));
       const x = cv.fx + (cv.tx - cv.fx) * k;
@@ -316,6 +372,7 @@ export class BoardRenderer {
       }
       const cell = Math.round(cv.ty) * w + Math.round(cv.tx);
       const lit = k >= 1 && !!lv.goal[cell];
+      if (lit) litCells.add(cell);
       ents.push({ y, draw: () => (cv.kind === 'bois' ? drawWoodCrate(ctx, x * s, y * s, s, this.depth, lit, pal.glow) : drawIceCrate(ctx, x * s, y * s, s, this.depth, lit, pal.glow, t)) });
     }
     const pk = easeOutCubic(clamp((now - this.player.t0) / this.player.dur, 0, 1));
@@ -335,6 +392,7 @@ export class BoardRenderer {
     }
     this.drawHint(ctx, now);
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.drawNight(ctx, now, px, py, litCells);
     this.particles.update(dt);
     this.particles.draw(ctx);
   }

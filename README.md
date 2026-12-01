@@ -18,6 +18,8 @@ Une nuit au port de Brumelune : le dernier cargo part à l’aube, et Kev, jeune
 
 Chaque quai est **prouvé soluble** : un solveur (recherche en largeur, optimale en nombre de pas) l’a résolu, et la CI rejoue toutes les solutions. Trois étoiles si tu égales le solveur.
 
+**La nuit sur le quai :** un voile de nuit couvre le port (de plus en plus sombre jusqu'aux Écluses, puis l'aube approche au Phare). Kev porte sa lanterne, chaque lanterne du quai s'embrase quand une caisse s'y pose (éclat, onde lumineuse, vibration), et le voile se lève comme une aube quand le quai est rangé.
+
 ## Commandes
 
 - Flèches, ZQSD ou WASD ; Z / Retour arrière : annuler ; R : recommencer ; H : indice

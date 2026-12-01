@@ -7,6 +7,7 @@ export interface KevDebug {
   solution(id: string): string;
   cellCenter(cell: number): { x: number; y: number };
   start(id: string): void;
+  lit(): number;
   save(): { quais: Record<string, { stars: number; bestMoves: number }>; settings: { dpad: boolean } };
 }
 declare global {

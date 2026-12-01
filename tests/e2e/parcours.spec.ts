@@ -35,6 +35,8 @@ test('parcours : titre, apprentissage, premier quai, sauvegarde', async ({ page,
     else await page.keyboard.press(KEY[d] as string);
     await waitIdle(page);
   }
+  // La caisse posée allume sa lanterne (lumière du quai).
+  await page.waitForFunction(() => window.__kevcargo.lit() === 1);
   await expect(page.locator('#victoire-titre')).toBeVisible();
   await expect(page.locator('.grandes-etoiles .pleine')).toHaveCount(3);
   await page.click('#btn-suivant');
