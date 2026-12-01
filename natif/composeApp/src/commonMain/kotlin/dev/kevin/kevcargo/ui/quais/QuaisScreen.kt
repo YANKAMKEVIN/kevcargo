@@ -18,8 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -111,6 +114,14 @@ private fun QuaiTile(
                 .clearAndSetSemantics {
                     contentDescription = description
                     stateDescription = status
+                    role = Role.Button
+                    // Le nettoyage efface aussi l'action de la carte : on la redonne au lecteur d'écran.
+                    if (tile.isUnlocked) {
+                        onClick {
+                            onClick()
+                            true
+                        }
+                    }
                 },
     ) {
         Column(
