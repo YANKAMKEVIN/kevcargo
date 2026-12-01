@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bloom, dawnLift, nightDepth } from '../../src/render/lighting';
+import { bloom, dawnLift, edgeFade, falloff, nightDepth, veilAt } from '../../src/render/lighting';
 
 describe('la nuit sur le quai', () => {
   it('la nuit s’épaissit jusqu’aux Écluses puis l’aube approche au Phare', () => {
@@ -26,5 +26,29 @@ describe('la nuit sur le quai', () => {
     expect(dawnLift(700)).toBeLessThan(0.9);
     expect(dawnLift(1400)).toBeCloseTo(0.15, 5);
     expect(dawnLift(5000)).toBeCloseTo(0.15, 5);
+  });
+});
+
+describe('le voile percé de lumières', () => {
+  it('une lumière perce fort au centre et s’éteint à son bord', () => {
+    expect(falloff(0)).toBe(1);
+    expect(falloff(0.55)).toBeCloseTo(0.6, 5);
+    expect(falloff(1)).toBe(0);
+    expect(falloff(2)).toBe(0);
+    expect(falloff(0.3)).toBeGreaterThan(falloff(0.8));
+  });
+  it('le voile est plein au centre et nul aux bords (aucune arête visible)', () => {
+    expect(edgeFade(200, 400, 400, 800)).toBe(1);
+    expect(edgeFade(0, 400, 400, 800)).toBe(0);
+    expect(edgeFade(0, 0, 400, 800)).toBe(0);
+    expect(edgeFade(30, 400, 400, 800)).toBeLessThan(0.5);
+  });
+  it('sous une lanterne la nuit s’ouvre, loin d’elle elle reste entière', () => {
+    const lights = [{ x: 200, y: 400, r: 100, power: 1, warmth: 1 }];
+    expect(veilAt(200, 400, 400, 800, 0.6, lights)).toBe(0);
+    expect(veilAt(200, 470, 400, 800, 0.6, lights)).toBeGreaterThan(0);
+    expect(veilAt(200, 470, 400, 800, 0.6, lights)).toBeLessThan(0.6);
+    expect(veilAt(200, 300 - 50, 400, 800, 0.6, lights)).toBeCloseTo(0.6, 5);
+    expect(veilAt(200, 400, 400, 800, 0.6, [])).toBeCloseTo(0.6, 5);
   });
 });
