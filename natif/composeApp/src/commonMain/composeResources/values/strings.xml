@@ -19,7 +19,7 @@
     </plurals>
 
     <!-- Titre -->
-    <string name="title_name">Kevcargo</string>
+    <string name="title_name">Cargo de nuit</string>
     <string name="title_tagline">Range le quai avant l’aube</string>
     <string name="title_play">Jouer</string>
     <string name="title_quai">Quai %1$d</string>
