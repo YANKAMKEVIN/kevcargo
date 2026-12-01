@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Commun -->
+    <string name="back">Retour</string>
+    <string name="action_settings">Réglages</string>
+    <string name="action_menu">Pause</string>
+    <string name="action_undo">Annuler le dernier pas</string>
+    <string name="action_undo_short">Annuler</string>
+    <string name="action_restart">Recommencer le quai</string>
+    <string name="action_restart_short">Rejouer</string>
+    <string name="action_hint">Demander un indice</string>
+    <string name="action_hint_short">Indice</string>
+    <string name="percent">%1$d %%</string>
+    <string name="switch_on">activé</string>
+    <string name="switch_off">désactivé</string>
+    <plurals name="stars_description">
+        <item quantity="one">%1$d étoile sur 3</item>
+        <item quantity="other">%1$d étoiles sur 3</item>
+    </plurals>
+
+    <!-- Titre -->
+    <string name="title_name">Kevcargo</string>
+    <string name="title_tagline">Range le quai avant l’aube</string>
+    <string name="title_play">Jouer</string>
+    <string name="title_quai">Quai %1$d</string>
+    <string name="title_resume">Reprendre · %1$s</string>
+    <string name="title_port">Le port</string>
+    <string name="title_daily">Quai du jour</string>
+    <string name="title_daily_done">Quai du jour rangé</string>
+    <string name="title_footnote">Sans pub, sans compte · v%1$s</string>
+    <string name="cargo_all_gone">Tous les cargos ont pris la mer.</string>
+    <string name="cargo_deck_description">Pont du cargo : %1$d conteneurs sur %2$d</string>
+    <plurals name="cargo_to_next">
+        <item quantity="one">Encore %1$d quai avant le départ pour %2$s</item>
+        <item quantity="other">Encore %1$d quais avant le départ pour %2$s</item>
+    </plurals>
+    <string name="lantern_light">Allumer la lanterne du jour</string>
+    <string name="lantern_state_lit">allumée aujourd’hui</string>
+    <string name="lantern_state_unlit">éteinte</string>
+    <plurals name="lantern_streak">
+        <item quantity="one">%1$d nuit de suite</item>
+        <item quantity="other">%1$d nuits de suite</item>
+    </plurals>
+
+    <!-- Partie en cours -->
+    <string name="replace_title">Un quai est en cours</string>
+    <string name="replace_body">Tu n’as pas fini le quai %1$d, « %2$s ». Si tu en ouvres un autre, tes pas sur ce quai seront perdus.</string>
+    <string name="replace_resume">Reprendre le quai %1$d</string>
+    <string name="replace_confirm">Ouvrir quand même</string>
+
+    <!-- Port -->
+    <string name="port_title">Le port</string>
+    <string name="port_stars">%1$d / %2$d étoiles</string>
+    <string name="port_cargo">%1$s · cap sur %2$s</string>
+    <string name="port_stamps">Destinations</string>
+    <string name="port_worlds">Les quais de la nuit</string>
+    <string name="stamp_earned">tampon obtenu</string>
+    <string name="stamp_missing">tampon à gagner</string>
+    <string name="world_locked_state">verrouillé</string>
+    <string name="world_progress">%1$d / %2$d quais · %3$d / %4$d étoiles</string>
+    <plurals name="world_locked">
+        <item quantity="one">Range encore %1$d quai pour ouvrir</item>
+        <item quantity="other">Range encore %1$d quais pour ouvrir</item>
+    </plurals>
+
+    <!-- Quais -->
+    <string name="quais_subtitle">%1$s · %2$d / %3$d quais rangés</string>
+    <string name="quai_description">Quai %1$d, %2$s</string>
+    <string name="quai_state_locked">verrouillé</string>
+    <string name="quai_state_in_progress">en cours</string>
+    <string name="quai_state_next">à ranger</string>
+    <plurals name="quai_state_stars">
+        <item quantity="one">rangé, %1$d étoile</item>
+        <item quantity="other">rangé, %1$d étoiles</item>
+    </plurals>
+
+    <!-- Réglages -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_music">Musique</string>
+    <string name="settings_sfx">Bruitages</string>
+    <string name="settings_haptics">Vibrations</string>
+    <string name="settings_dpad">Flèches à l’écran</string>
+    <string name="settings_reduced_motion">Animations réduites</string>
+    <string name="settings_reset">Effacer ma progression</string>
+    <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
+
+    <!-- Fin -->
+    <string name="ending_title">L’aube sur le port</string>
+    <string name="ending_body">Le dernier cargo passe la jetée. Le quai est rangé, les lanternes s’éteignent une à une. Bonne journée, Kev.</string>
+    <string name="ending_stats">%1$d quais · %2$d / %3$d étoiles · %4$d pas</string>
+    <string name="ending_port">Voir le port</string>
+    <string name="ending_home">Accueil</string>
+
+    <!-- Plateau -->
+    <string name="board_description">Le quai. Glisse le doigt pour déplacer Kev.</string>
+    <string name="board_state">%1$d lanternes allumées sur %2$d</string>
+    <string name="dir_up">Un pas vers le haut</string>
+    <string name="dir_down">Un pas vers le bas</string>
+    <string name="dir_left">Un pas vers la gauche</string>
+    <string name="dir_right">Un pas vers la droite</string>
+    <string name="hud_best">record %1$d</string>
+    <string name="hud_lanterns">%1$d / %2$d</string>
+    <plurals name="hud_lanterns_description">
+        <item quantity="one">%1$d lanterne allumée sur %2$d</item>
+        <item quantity="other">%1$d lanternes allumées sur %2$d</item>
+    </plurals>
+    <plurals name="hud_moves">
+        <item quantity="one">%1$d pas</item>
+        <item quantity="other">%1$d pas</item>
+    </plurals>
+    <string name="deadlock_corner">Cette caisse est coincée dans un angle. Annule ton dernier pas, c’est gratuit.</string>
+    <string name="deadlock_no_lantern">Cette caisse ne peut plus atteindre de lanterne. Annule ton dernier pas, c’est gratuit.</string>
+    <string name="tip_1">Glisse le doigt vers la caisse pour la pousser.</string>
+    <string name="tip_2">Kev pousse, il ne tire pas. Regarde où la caisse va s’arrêter.</string>
+    <string name="tip_3">Touche une case libre : Kev y va tout seul.</string>
+    <string name="toast_impasse">Ce quai est bloqué. Annule quelques pas ou recommence.</string>
+    <string name="toast_no_hint">Pas d’indice pour l’instant. Essaie d’annuler un pas.</string>
+    <string name="toast_hint_cost">L’indice coûte la troisième étoile.</string>
+    <string name="intro_go">C’est parti</string>
+    <string name="pause_title">Pause</string>
+    <string name="pause_resume">Continuer</string>
+    <string name="pause_restart">Recommencer</string>
+    <string name="pause_quais">Choisir un quai</string>
+    <string name="pause_home">Accueil</string>
+
+    <!-- Victoire -->
+    <string-array name="win_titles">
+        <item>Quai rangé !</item>
+        <item>Bien joué, Kev !</item>
+        <item>Lanternes allumées !</item>
+        <item>Du travail propre !</item>
+        <item>Paré à charger !</item>
+        <item>Comme un chef !</item>
+        <item>Tout est en place !</item>
+        <item>Belle manœuvre !</item>
+    </string-array>
+    <plurals name="win_perfect">
+        <item quantity="one">Parfait : %1$d pas, impossible de faire mieux.</item>
+        <item quantity="other">Parfait : %1$d pas, impossible de faire mieux.</item>
+    </plurals>
+    <string name="win_close">%1$d pas. Le meilleur trajet en fait %2$d : tu y es presque.</string>
+    <string name="win_done">%1$d pas. Le meilleur trajet en fait %2$d.</string>
+    <string name="win_helped">Rangé avec un indice. Rejoue sans aide pour la troisième étoile.</string>
+    <string name="win_record">Nouveau record !</string>
+    <string name="win_daily">Quai du jour rangé</string>
+    <string name="win_departure">%1$s largue les amarres, cap sur %2$s !</string>
+    <string name="win_ending">Voir l’aube</string>
+    <string name="win_next">Quai %1$d</string>
+    <string name="win_port">Voir le port</string>
+    <string name="win_replay">Rejouer</string>
+    <string name="win_home">Accueil</string>
+</resources>

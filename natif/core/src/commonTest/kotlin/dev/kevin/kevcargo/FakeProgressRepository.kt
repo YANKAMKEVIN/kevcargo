@@ -33,5 +33,9 @@ fun progressWithFirst(n: Int): Progress =
         quais =
             dev.kevin.kevcargo.domain.campaign.Levels.ALL
                 .take(n)
-                .associate { it.id to dev.kevin.kevcargo.domain.model.QuaiRecord(it.optimal.size, it.optimalPushes, 3, 0) },
+                .associate {
+                    it.id to
+                        dev.kevin.kevcargo.domain.model
+                            .QuaiRecord(it.optimal.size, it.optimalPushes, 3, 0)
+                },
     )

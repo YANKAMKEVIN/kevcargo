@@ -20,7 +20,12 @@ class RulesTest {
         val s0 = Rules.initialState(l)
         val r = assertNotNull(Rules.step(l, s0, Dir.R))
         assertEquals(8, r.state.player)
-        assertEquals(9, r.state.crates.single().pos)
+        assertEquals(
+            9,
+            r.state.crates
+                .single()
+                .pos,
+        )
         assertEquals(1, r.push?.distance)
         assertFalse(Rules.isSolved(l, r.state))
         val end = assertNotNull(Rules.step(l, r.state, Dir.R))

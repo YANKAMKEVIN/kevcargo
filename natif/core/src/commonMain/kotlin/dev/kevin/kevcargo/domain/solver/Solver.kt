@@ -4,6 +4,7 @@ import dev.kevin.kevcargo.domain.model.CrateKind
 import dev.kevin.kevcargo.domain.model.Dir
 import dev.kevin.kevcargo.domain.model.GameState
 import dev.kevin.kevcargo.domain.model.Level
+import dev.kevin.kevcargo.domain.model.PushEvent
 import dev.kevin.kevcargo.domain.model.asMoves
 import dev.kevin.kevcargo.domain.rules.Rules
 
@@ -70,7 +71,7 @@ object Solver {
                 if (!pushed[head] && head > 0 && via[head] == d.opposite) continue
                 val r = Rules.step(level, s, d) ?: continue
                 val p = r.push
-                if (dead != null && p != null && !p.sank && p.kind == CrateKind.BOIS && dead[p.to]) continue
+                if (dead != null && p != null && wastes(p, dead)) continue
                 if (!seen.add(Rules.stateKey(r.state))) continue
                 states.add(r.state)
                 parent.add(head)
@@ -84,6 +85,12 @@ object Solver {
         }
         return SolveResult(null, 0, states.size, false)
     }
+
+    /** Pousser une caisse de bois sur une case morte ne mène nulle part. */
+    private fun wastes(
+        p: PushEvent,
+        dead: BooleanArray,
+    ): Boolean = !p.sank && p.kind == CrateKind.BOIS && dead[p.to]
 
     private fun found(
         idx: Int,

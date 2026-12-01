@@ -12,3 +12,9 @@ ktlint_standard_function-signature = disabled
 ktlint_standard_class-signature = disabled
 ktlint_standard_property-naming = disabled
 ktlint_standard_backing-property-naming = disabled
+
+# Fichier généré par natif/outils/fixtures.ts (grilles et solutions sur une ligne) : hors style.
+[**/QuaisData.kt]
+ktlint = disabled
+ktlint_standard = disabled
+max_line_length = off

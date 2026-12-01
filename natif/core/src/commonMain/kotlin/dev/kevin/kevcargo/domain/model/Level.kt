@@ -17,6 +17,7 @@ data class CrateStart(
  * Un quai : grille immuable. Les cases sont numérotées ligne par ligne (`y * w + x`).
  * Les tableaux ne sont jamais modifiés après la lecture du quai.
  */
+@Suppress("LongParameterList") // Valeur produite par LevelParser : une grille par nature de case.
 class Level(
     val w: Int,
     val h: Int,

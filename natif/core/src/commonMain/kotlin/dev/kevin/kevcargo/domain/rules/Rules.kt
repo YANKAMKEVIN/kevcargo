@@ -69,8 +69,7 @@ object Rules {
         val to = level.neighbor(from, dir)
         if (level.blocked(to)) return null
         val open = gatesOpen(level, state)
-        if (level.gate[to] && !open) return null
-        if (isWaterOpen(level, state, to)) return null
+        if ((level.gate[to] && !open) || isWaterOpen(level, state, to)) return null
         val crate = state.crateAt(to) ?: return MoveResult(state.copy(player = to), dir, from, to, null)
         var dest = level.neighbor(to, dir)
         if (!freeForCrate(level, state, dest, open)) return null

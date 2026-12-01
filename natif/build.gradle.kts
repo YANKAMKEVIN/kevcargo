@@ -32,6 +32,7 @@ subprojects {
         version.set("1.7.1")
         filter {
             exclude { it.file.path.contains("/build/") }
+            exclude { it.file.name == "QuaisData.kt" }
         }
     }
     extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
@@ -41,6 +42,8 @@ subprojects {
             fileTree("src") {
                 include("**/*.kt")
                 exclude("**/build/**")
+                // Fichier généré (grilles et solutions sur une ligne).
+                exclude("**/QuaisData.kt")
             },
         )
     }

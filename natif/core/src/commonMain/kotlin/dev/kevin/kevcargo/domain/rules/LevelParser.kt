@@ -27,7 +27,7 @@ object LevelParser {
     fun parse(rows: List<String>): Level {
         val h = rows.size
         val w = rows.maxOfOrNull { it.length } ?: 0
-        if (h < 3 || w < 3) throw LevelFormatException("Quai trop petit")
+        if (h < 3 || w < 3) bad("Quai trop petit")
         val n = w * h
         val wall = BooleanArray(n)
         val outside = BooleanArray(n)
@@ -51,7 +51,7 @@ object LevelParser {
                     ' ', '-' -> Unit
                     '.' -> goal[i] = true
                     '@', '+' -> {
-                        if (player >= 0) throw LevelFormatException("Deux dockers")
+                        if (player >= 0) bad("Deux dockers")
                         player = i
                         goal[i] = c == '+'
                     }
@@ -69,17 +69,17 @@ object LevelParser {
                     }
                     '_' -> plate[i] = true
                     '|' -> gate[i] = true
-                    else -> throw LevelFormatException("Caractère inconnu « $c » en $x,$y")
+                    else -> bad("Caractère inconnu « $c » en $x,$y")
                 }
             }
         }
-        if (player < 0) throw LevelFormatException("Pas de docker (@)")
-        if (waterCells.size > MAX_WATER) throw LevelFormatException("Trop de cases d’eau ($MAX_WATER max)")
+        if (player < 0) bad("Pas de docker (@)")
+        if (waterCells.size > MAX_WATER) bad("Trop de cases d’eau ($MAX_WATER max)")
         val goals = (0 until n).filter { goal[it] }
-        if (goals.isEmpty()) throw LevelFormatException("Aucune marque")
-        if (crates.size < goals.size) throw LevelFormatException("Moins de caisses que de marques")
+        if (goals.isEmpty()) bad("Aucune marque")
+        if (crates.size < goals.size) bad("Moins de caisses que de marques")
         val plates = (0 until n).filter { plate[it] }
-        if (gate.any { it } && plates.isEmpty()) throw LevelFormatException("Vanne sans plaque")
+        if (gate.any { it } && plates.isEmpty()) bad("Vanne sans plaque")
         return Level(w, h, wall, outside, goal, waterBit, waterCells, plate, plates, gate, goals, player, crates)
     }
 
@@ -117,4 +117,6 @@ object LevelParser {
             else -> if (g) '.' else ' '
         }
     }
+
+    private fun bad(message: String): Nothing = throw LevelFormatException(message)
 }
