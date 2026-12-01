@@ -53,7 +53,7 @@ class UseCasesTest {
     }
 
     @Test
-    fun `le dernier quai déclenche la fin, une seule fois`() {
+    fun `le dernier quai déclenche la fin - une seule fois`() {
         val repo = FakeProgressRepository(progressWithFirst(69))
         assertTrue(RecordWinUseCase(repo) { 1 }(solved("5-12")).ending)
         MarkEndingSeenUseCase(repo)()
@@ -105,7 +105,7 @@ class UseCasesTest {
     }
 
     @Test
-    fun `réglages, leçons vues, lanterne du jour et remise à zéro`() {
+    fun `réglages - leçons vues - lanterne du jour et remise à zéro`() {
         val repo = FakeProgressRepository()
         UpdateSettingsUseCase(repo)() { it.copy(music = 0.0, dpad = true) }
         assertEquals(0.0, repo.progress.value.settings.music)

@@ -32,7 +32,7 @@ class SolverTest {
     }
 
     @Test
-    fun `détecte un quai insoluble, respecte la limite et l'annulation`() {
+    fun `détecte un quai insoluble - respecte la limite et l'annulation`() {
         val stuck = level("######", "#$   #", "#@  .#", "######")
         val r = Solver.solve(stuck, Rules.initialState(stuck))
         assertNull(r.moves)
@@ -43,7 +43,7 @@ class SolverTest {
     }
 
     @Test
-    fun `résout avec glace, eau et vannes`() {
+    fun `résout avec glace - eau et vannes`() {
         val l = level("###########", "#    #    #", "#@ i~|  $.#", "# $ _#    #", "###########")
         val r = Solver.solve(l, Rules.initialState(l))
         val end = Rules.replay(l, Rules.initialState(l), Dir.parse(r.moves!!))
@@ -69,7 +69,7 @@ class SolverTest {
     }
 
     @Test
-    fun `l'indice suit la solution, puis demande au solveur`() {
+    fun `l'indice suit la solution - puis demande au solveur`() {
         val def = Levels.byId("0-5")!!
         val start = Rules.initialState(def.level)
         assertEquals(def.optimal, Hints.fromSolution(def, start))

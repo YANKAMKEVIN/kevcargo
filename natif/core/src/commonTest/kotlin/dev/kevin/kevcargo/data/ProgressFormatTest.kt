@@ -68,7 +68,7 @@ class ProgressFormatTest {
     }
 
     @Test
-    fun `le dépôt écrit à chaque changement, garde une copie de secours et s'en sert`() {
+    fun `le dépôt écrit à chaque changement - garde une copie de secours et s'en sert`() {
         val store = MemoryStore()
         val repo = ProgressRepositoryImpl(store)
         assertFalse(repo.restoredFromBackup)

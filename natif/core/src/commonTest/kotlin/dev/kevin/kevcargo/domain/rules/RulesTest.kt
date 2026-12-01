@@ -34,7 +34,7 @@ class RulesTest {
     }
 
     @Test
-    fun `on ne traverse ni mur ni deux caisses, et on ne tire jamais`() {
+    fun `on ne traverse ni mur ni deux caisses - et on ne tire jamais`() {
         val l = level("######", "#@$$.#", "######")
         val s0 = Rules.initialState(l)
         assertNull(Rules.step(l, s0, Dir.R))

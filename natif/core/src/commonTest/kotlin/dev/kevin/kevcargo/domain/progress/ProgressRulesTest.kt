@@ -13,7 +13,7 @@ import kotlin.test.assertTrue
 
 class ProgressRulesTest {
     @Test
-    fun `la nuit compte 70 quais, 10 d'embauche puis 12 par monde`() {
+    fun `la nuit compte 70 quais - 10 d'embauche puis 12 par monde`() {
         assertEquals(70, Levels.ALL.size)
         assertEquals(10, Levels.ofWorld(0).size)
         for (w in 1..5) assertEquals(12, Levels.ofWorld(w).size)
@@ -96,7 +96,7 @@ class ProgressRulesTest {
     }
 
     @Test
-    fun `un conteneur par quai, un cargo tous les dix quais`() {
+    fun `un conteneur par quai - un cargo tous les dix quais`() {
         assertEquals(7, Port.CARGOS.size)
         val start = Port.state(Progress())
         assertEquals(listOf(0, 0, 0, 10), listOf(start.loaded, start.departed, start.onDeck, start.toNext))
@@ -134,7 +134,7 @@ class ProgressRulesTest {
     }
 
     @Test
-    fun `le quai du jour est stable dans la journée, ouvert au joueur, et change d'un jour à l'autre`() {
+    fun `le quai du jour est stable dans la journée - ouvert au joueur - et change d'un jour à l'autre`() {
         val p = progressWithFirst(20)
         val today = DailyQuai.of(p, 20_000)
         assertEquals(today, DailyQuai.of(p, 20_000))

@@ -13,7 +13,7 @@ class DeadlockTest {
     private fun level(vararg rows: String) = LevelParser.parse(rows.toList())
 
     @Test
-    fun `une caisse poussée dans un coin est une impasse, avec les deux murs en cause`() {
+    fun `une caisse poussée dans un coin est une impasse - avec les deux murs en cause`() {
         val l = level("#####", "#  .#", "# $ #", "#@  #", "#####")
         val d = DeadlockDetector(l)
         assertNull(d.find(Rules.initialState(l)))
