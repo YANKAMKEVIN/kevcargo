@@ -2,6 +2,7 @@ import type { WorldDef } from '../data/worlds';
 import type { Settings } from '../save/schema';
 import { artUrl } from '../data/art';
 import { $, h, starsHtml } from './dom';
+import { auClavier, noteTouches } from './appareil';
 
 function modal(): HTMLElement {
   return $('#modal');
@@ -100,7 +101,10 @@ export function showSettings(s: Settings, onChange: (s: Settings) => void, onRes
     check('Vibrations', 'haptics'),
     check('Animations réduites', 'reducedMotion'),
     check('Flèches à l’écran', 'dpad'),
-    h('p', { class: 'note' }, 'Clavier : flèches ou ZQSD/WASD · Z ou Retour arrière : annuler · R : recommencer · H : indice'),
+    (() => {
+      const note = noteTouches(auClavier());
+      return note ? h('p', { class: 'note' }, note) : null;
+    })(),
     reset,
     h('button', { class: 'btn btn-principal', onclick: () => closeModal() }, 'Fermer'),
   ));

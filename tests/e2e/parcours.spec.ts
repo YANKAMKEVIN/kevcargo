@@ -25,6 +25,10 @@ test('parcours : titre, apprentissage, premier quai, sauvegarde', async ({ page,
   await page.goto('/');
   await expect(page.locator('.logo')).toBeVisible();
   await expect(page.locator('#btn-jouer')).toHaveText('Jouer');
+  // Au doigt, l'accueil ne parle pas du clavier ; à l'ordinateur, il donne les touches.
+  if (isMobile) await expect(page.locator('.titre-stats')).toHaveText(/doigt/);
+  else await expect(page.locator('.titre-stats')).toHaveText(/ZQSD/);
+  await expect(page.locator('.titre-stats')).not.toHaveText(isMobile ? /clavier|flèches|ZQSD/i : /doigt/);
   await page.click('#btn-jouer');
   await expect(page.locator('#intro-titre')).toHaveText('Ranger le quai');
   await page.click('#btn-intro-ok');
