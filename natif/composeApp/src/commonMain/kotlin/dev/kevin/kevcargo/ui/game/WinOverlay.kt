@@ -184,7 +184,7 @@ private fun Reward(
             CargoDeck(
                 win.port.onDeck,
                 win.port.size,
-                stringResource(Res.string.cargo_deck_description, win.port.onDeck, win.port.size),
+                pluralStringResource(Res.plurals.cargo_deck_description, win.port.onDeck, win.port.onDeck, win.port.size),
                 arriving = win.isFirst && !instant,
                 arriveDelayMs = (STARS_STAGES + 3) * STAGE_MS,
             )

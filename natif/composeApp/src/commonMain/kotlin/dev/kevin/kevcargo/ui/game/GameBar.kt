@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -94,15 +94,15 @@ private fun Command(
     alert: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val t = rememberInfiniteTransition(label = "appel")
-    val beat by t.animateFloat(1f, PULSE_SCALE, infiniteRepeatable(tween(PULSE_MS), RepeatMode.Reverse), label = "battement")
+    // Le battement n'existe que pendant l'appel : sans lui, aucune image n'est redessinée au repos.
+    val beat = if (calling) pulse() else null
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         RoundIconButton(
             icon,
             description,
             onClick,
             Modifier.testTag(tag).graphicsLayer {
-                val k = if (calling) beat else 1f
+                val k = beat?.value ?: 1f
                 scaleX = k
                 scaleY = k
             },
@@ -113,6 +113,11 @@ private fun Command(
         Text(caption, style = KevTheme.type.caption.copy(color = KevColors.FoamDim), modifier = Modifier.clearAndSetSemantics { })
     }
 }
+
+@Composable
+private fun pulse(): State<Float> =
+    rememberInfiniteTransition(label = "appel")
+        .animateFloat(1f, PULSE_SCALE, infiniteRepeatable(tween(PULSE_MS), RepeatMode.Reverse), label = "battement")
 
 /** Croix directionnelle (option d'accessibilité) : un pas par appui. */
 @Composable

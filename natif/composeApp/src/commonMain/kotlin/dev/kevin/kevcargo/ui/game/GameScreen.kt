@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevcargo.domain.campaign.Levels
 import dev.kevin.kevcargo.domain.campaign.Worlds
@@ -31,7 +32,6 @@ import dev.kevin.kevcargo.ui.navigation.LocalEdgeSwipeBack
 import dev.kevin.kevcargo.ui.theme.Dimens
 import dev.kevin.kevcargo.ui.theme.KevcargoTheme
 import dev.kevin.kevcargo.ui.theme.Spacing
-import dev.kevin.kit.ui.ImmersiveMode
 import dev.kevin.kit.ui.KeepScreenOn
 import dev.kevin.kit.ui.PlatformBackHandler
 import dev.kevin.kit.ui.edgeSwipeBack
@@ -46,7 +46,6 @@ fun GameScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     KeepScreenOn()
-    ImmersiveMode()
     PlatformBackHandler(enabled = true) { viewModel.onEvent(GameEvent.BackPressed) }
     GameScreenContent(
         state = state,
@@ -68,8 +67,15 @@ fun GameScreenContent(
         glow = Color(state.world.palette.glow),
     ) {
         PaintedBackdrop(worldArt(state.world.id), still = true, dim = BACKDROP_DIM)
+        // Sous la pause, la victoire ou la carte d'un nouveau monde, le quai est caché au lecteur d'écran :
+        // ses commandes ne doivent plus être atteignables derrière le voile.
+        val covered = state.isPaused || state.win != null || state.intro != null
         Column(
-            Modifier.fillMaxSize().safeDrawingPadding().padding(Spacing.m),
+            Modifier
+                .fillMaxSize()
+                .then(if (covered) Modifier.clearAndSetSemantics { } else Modifier)
+                .safeDrawingPadding()
+                .padding(Spacing.m),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.s),
         ) {

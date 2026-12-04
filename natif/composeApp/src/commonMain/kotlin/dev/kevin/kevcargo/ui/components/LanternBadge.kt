@@ -12,7 +12,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -46,10 +46,15 @@ fun LanternBadge(
             glow.snapTo(0f)
         }
     }
-    val t = rememberInfiniteTransition(label = "lanterne")
-    val sway by t.animateFloat(-1f, 1f, infiniteRepeatable(tween(SWAY_MS), RepeatMode.Reverse), label = "balancement")
-    Canvas(modifier.size(size)) { drawLantern(glow.value, if (calling && !lit) sway else 0f) }
+    // Le balancement n'existe que pendant l'appel : une lanterne immobile ne redessine rien.
+    val sway = if (calling && !lit) sway() else null
+    Canvas(modifier.size(size)) { drawLantern(glow.value, sway?.value ?: 0f) }
 }
+
+@Composable
+private fun sway(): State<Float> =
+    rememberInfiniteTransition(label = "lanterne")
+        .animateFloat(-1f, 1f, infiniteRepeatable(tween(SWAY_MS), RepeatMode.Reverse), label = "balancement")
 
 /** Dessine la lanterne dans la zone ; `glow` de 0 (éteinte) à 1 (allumée, peut dépasser pendant l'embrasement). */
 fun DrawScope.drawLantern(

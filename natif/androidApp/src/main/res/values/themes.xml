@@ -8,7 +8,7 @@
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 
-    <!-- Écran de démarrage du système (Android 12+, rétroporté) : l'emblème du jeu sur l'bleu nuit. -->
+    <!-- Écran de démarrage du système (Android 12+, rétroporté) : l'emblème du jeu sur le bleu nuit. -->
     <style name="KevTheme.Launch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/kev_fond</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>

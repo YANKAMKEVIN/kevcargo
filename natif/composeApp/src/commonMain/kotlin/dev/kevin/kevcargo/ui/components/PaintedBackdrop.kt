@@ -10,7 +10,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
@@ -30,8 +30,8 @@ fun PaintedBackdrop(
     /** Voile de nuit supplémentaire (0 à 1) : la toile reste en retrait derrière le plateau. */
     dim: Float = 0f,
 ) {
-    val t = rememberInfiniteTransition(label = "ken-burns")
-    val drift by t.animateFloat(0f, 1f, infiniteRepeatable(tween(DRIFT_MS, easing = LinearEasing), RepeatMode.Reverse), label = "derive")
+    // Toile fixe : pas de travelling, donc aucune image redessinée en continu.
+    val drift = if (still) null else drift()
     Box(modifier.fillMaxSize()) {
         Image(
             painterResource(image),
@@ -41,7 +41,7 @@ fun PaintedBackdrop(
                 Modifier
                     .fillMaxSize()
                     .graphicsLayer {
-                        val k = if (still) 0f else drift
+                        val k = drift?.value ?: 0f
                         val s = 1.06f + 0.06f * k
                         scaleX = s
                         scaleY = s
@@ -61,5 +61,10 @@ fun PaintedBackdrop(
         )
     }
 }
+
+@Composable
+private fun drift(): State<Float> =
+    rememberInfiniteTransition(label = "ken-burns")
+        .animateFloat(0f, 1f, infiniteRepeatable(tween(DRIFT_MS, easing = LinearEasing), RepeatMode.Reverse), label = "derive")
 
 private const val DRIFT_MS = 26000

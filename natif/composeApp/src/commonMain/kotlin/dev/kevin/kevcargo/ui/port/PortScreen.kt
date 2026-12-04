@@ -3,10 +3,11 @@ package dev.kevin.kevcargo.ui.port
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -49,6 +49,7 @@ import dev.kevin.kevcargo.resources.port_worlds
 import dev.kevin.kevcargo.resources.stamp_earned
 import dev.kevin.kevcargo.resources.stamp_missing
 import dev.kevin.kevcargo.resources.world_locked
+import dev.kevin.kevcargo.resources.world_locked_after
 import dev.kevin.kevcargo.resources.world_locked_state
 import dev.kevin.kevcargo.resources.world_progress
 import dev.kevin.kevcargo.ui.components.CargoShip
@@ -76,6 +77,7 @@ fun PortScreen(viewModel: PortViewModel = koinViewModel()) {
 }
 
 /** Le port : le cargo qu'on charge quai après quai, les tampons des destinations, puis les mondes de la nuit. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PortScreenContent(
     state: PortUiState,
@@ -89,7 +91,12 @@ fun PortScreenContent(
     ) {
         Dock(state.port)
         SectionLabel(stringResource(Res.string.port_stamps))
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        // Les tampons passent à la ligne : aucun nom de destination n'est coupé au bord de l'écran.
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
             state.stamps.forEach { Stamp(it) }
         }
         SectionLabel(stringResource(Res.string.port_worlds))
@@ -109,7 +116,7 @@ private fun Dock(port: PortSummary) {
             port.cargo?.let { Text(stringResource(Res.string.port_cargo, it, port.destination.orEmpty()), style = KevTheme.type.heading) }
             CargoShip(
                 port.onDeck,
-                stringResource(Res.string.cargo_deck_description, port.onDeck, port.size),
+                pluralStringResource(Res.plurals.cargo_deck_description, port.onDeck, port.onDeck, port.size),
                 Modifier.fillMaxWidth().height(Dimens.portHeight).testTag("cargo"),
             )
             Text(cargoProgressText(port), style = KevTheme.type.body)
@@ -165,7 +172,10 @@ private fun WorldCard(
     world: WorldCardUiState,
     onClick: () -> Unit,
 ) {
-    val locked = pluralStringResource(Res.plurals.world_locked, world.toUnlock, world.toUnlock)
+    // Un chapitre dont le précédent est encore fermé ne compte pas de quais : il attend son tour.
+    val locked =
+        world.afterWorld?.let { stringResource(Res.string.world_locked_after, it) }
+            ?: pluralStringResource(Res.plurals.world_locked, world.toUnlock, world.toUnlock)
     val lockedState = stringResource(Res.string.world_locked_state)
     GameCard(
         onClick = onClick,

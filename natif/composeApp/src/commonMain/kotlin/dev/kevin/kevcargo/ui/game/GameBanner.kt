@@ -137,7 +137,7 @@ fun GameToast(
                 Modifier
                     .widthIn(max = Dimens.toastMaxWidth)
                     .clip(shape)
-                    .background(KevColors.Deep.copy(alpha = 0.94f))
+                    .background(KevColors.Deep)
                     .border(Dimens.border, KevColors.Foam.copy(alpha = 0.3f), shape)
                     .padding(horizontal = Spacing.l, vertical = Spacing.m)
                     .semantics { liveRegion = LiveRegionMode.Polite }
