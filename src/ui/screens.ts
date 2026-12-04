@@ -1,3 +1,4 @@
+import { auClavier, consigneAccueil } from './appareil';
 import { levelsOfWorld } from '../data/levels';
 import type { LevelDef } from '../data/levels';
 import { artUrl } from '../data/art';
@@ -27,7 +28,7 @@ export function renderTitle(root: HTMLElement, save: SaveData, cb: ScreenCallbac
         h('button', { class: 'btn', id: 'btn-quais', onclick: () => cb.openWorlds() }, 'Les quais'),
         h('button', { class: 'btn btn-icone', 'aria-label': 'Réglages', id: 'btn-reglages', onclick: () => cb.settings(), html: ICONS.reglages }),
       ),
-      h('p', { class: 'titre-stats' }, started ? `★ ${totalStars(save)} / ${MAX_STARS}` : 'Flèches, ZQSD ou glisser du doigt'),
+      h('p', { class: 'titre-stats' }, started ? `★ ${totalStars(save)} / ${MAX_STARS}` : consigneAccueil(auClavier())),
     ),
   );
 }
