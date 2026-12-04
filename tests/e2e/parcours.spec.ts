@@ -24,7 +24,10 @@ test('parcours : titre, apprentissage, premier quai, sauvegarde', async ({ page,
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/');
   await expect(page.locator('.logo')).toBeVisible();
-  await expect(page.locator('#btn-jouer')).toHaveText('Jouer');
+  await expect(page.locator('#btn-jouer .eti-nom')).toHaveText('Charger');
+  // Le jeune docker reste visible à l'accueil, par l'ouverture de la porte.
+  await expect(page.locator('.ouverture img')).toBeVisible();
+  expect(await page.locator('.ouverture img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
   // Au doigt, l'accueil ne parle pas du clavier ; à l'ordinateur, il donne les touches.
   if (isMobile) await expect(page.locator('.titre-stats')).toHaveText(/doigt/);
   else await expect(page.locator('.titre-stats')).toHaveText(/ZQSD/);
@@ -46,7 +49,7 @@ test('parcours : titre, apprentissage, premier quai, sauvegarde', async ({ page,
   await page.click('#btn-suivant');
   await expect(page.locator('#hud-titre')).toContainText('1-2');
   await page.reload();
-  await expect(page.locator('#btn-jouer')).toHaveText('Continuer');
+  await expect(page.locator('#btn-jouer .eti-nom')).toHaveText('Reprendre');
   await page.click('#btn-quais');
   await page.click('[data-carte="1"]');
   await expect(page.locator('[data-quai="1-1"] .pleine')).toHaveCount(3);
@@ -105,5 +108,5 @@ test('une sauvegarde abîmée est restaurée depuis la copie de secours', async 
   await page.evaluate(() => localStorage.setItem('kevcargo.save', '{abîmé'));
   await page.reload();
   await expect(page.locator('#toast')).toContainText('copie de secours');
-  await expect(page.locator('#btn-jouer')).toHaveText('Continuer');
+  await expect(page.locator('#btn-jouer .eti-nom')).toHaveText('Reprendre');
 });

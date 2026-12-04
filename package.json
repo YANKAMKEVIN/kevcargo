@@ -29,8 +29,9 @@
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.6.3",
     "@capacitor/ios": "8.6.3",
-    "@fontsource/fraunces": "^5.3.0",
-    "@fontsource/nunito": "^5.3.0"
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "@fontsource/saira-stencil-one": "^5.3.0"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3",

@@ -1,9 +1,11 @@
-import '@fontsource/fraunces/600.css';
-import '@fontsource/fraunces/800.css';
+import '@fontsource/saira-stencil-one/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-700.css';
 import '@fontsource/nunito/400.css';
 import '@fontsource/nunito/700.css';
 import '@fontsource/nunito/800.css';
 import './ui/styles.css';
+import './ui/conteneur.css';
 import { App } from './game/app';
 import type { KeyValueStore } from './save/save';
 import { memoryStore } from './save/save';
