@@ -16,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -83,7 +82,7 @@ fun QuaisScreenContent(
             horizontalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
-            state.tiles.forEach { tile -> QuaiTile(tile, Color(state.accent)) { onEvent(QuaisEvent.QuaiClicked(tile.id)) } }
+            state.tiles.forEach { tile -> QuaiTile(tile) { onEvent(QuaisEvent.QuaiClicked(tile.id)) } }
         }
     }
 }
@@ -91,7 +90,6 @@ fun QuaisScreenContent(
 @Composable
 private fun QuaiTile(
     tile: QuaiTileUiState,
-    accent: Color,
     onClick: () -> Unit,
 ) {
     val description = stringResource(Res.string.quai_description, tile.number, tile.name)
@@ -105,7 +103,12 @@ private fun QuaiTile(
         }
     GameCard(
         onClick = onClick,
-        accent = if (tile.isNext || tile.isInProgress) accent else KevColors.Foam.copy(alpha = 0.2f),
+        band =
+            when {
+                tile.isDone -> KevColors.Hazard
+                tile.isNext || tile.isInProgress -> KevColors.Sheet
+                else -> KevColors.Tar
+            },
         enabled = tile.isUnlocked,
         modifier =
             Modifier
@@ -127,21 +130,21 @@ private fun QuaiTile(
                 },
     ) {
         Column(
-            Modifier.fillMaxWidth().padding(vertical = Spacing.m, horizontal = Spacing.xs),
+            Modifier.fillMaxWidth().padding(top = Dimens.tileTop + Spacing.s, bottom = Spacing.s, start = Spacing.xs, end = Spacing.xs),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
-            Text(tile.number.toString(), style = KevTheme.type.title.copy(color = if (tile.isNext) accent else KevColors.Foam))
+            Text(tile.number.toString(), style = KevTheme.type.title.copy(fontSize = KevTheme.type.title.fontSize * NUMBER_SCALE))
             if (tile.isUnlocked) {
                 StarRow(tile.stars, pluralStringResource(Res.plurals.stars_description, tile.stars, tile.stars), size = Dimens.star)
             } else {
                 Box(Modifier.size(Dimens.star), contentAlignment = Alignment.Center) {
-                    Icon(KevIcons.Lock, contentDescription = null, tint = KevColors.FoamDim, modifier = Modifier.size(Dimens.star))
+                    Icon(KevIcons.Lock, contentDescription = null, tint = KevColors.LabelMuted, modifier = Modifier.size(Dimens.star))
                 }
             }
             Text(
                 tile.name,
-                style = KevTheme.type.caption.copy(color = KevColors.FoamDim),
+                style = KevTheme.type.caption,
                 maxLines = 2,
                 minLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -152,6 +155,7 @@ private fun QuaiTile(
 }
 
 private const val LOCKED_ALPHA = 0.5f
+private const val NUMBER_SCALE = 1.2f
 
 @Preview
 @Composable

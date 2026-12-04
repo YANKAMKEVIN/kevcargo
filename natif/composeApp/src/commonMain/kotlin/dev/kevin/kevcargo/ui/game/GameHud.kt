@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import dev.kevin.kevcargo.presentation.game.GameUiState
 import dev.kevin.kevcargo.resources.Res
 import dev.kevin.kevcargo.resources.action_menu
@@ -35,7 +36,10 @@ import dev.kevin.kevcargo.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** En-tête de partie : menu, numéro et nom du quai, lanternes allumées (icône et chiffres), pas joués. */
+/**
+ * En-tête de partie : menu, numéro et nom du quai au pochoir, puis les compteurs sur leur plaque marine au
+ * filet jaune : lanternes allumées (icône et chiffres) et pas joués.
+ */
 @Composable
 fun GameHud(
     state: GameUiState,
@@ -50,17 +54,22 @@ fun GameHud(
         RoundIconButton(KevIcons.Menu, stringResource(Res.string.action_menu), onMenu, Modifier.testTag("menu"))
         Column(Modifier.weight(1f)) {
             Text(
-                stringResource(Res.string.title_quai, state.def.number),
+                stringResource(Res.string.title_quai, state.def.number).uppercase(),
                 style = KevTheme.type.label,
                 modifier = Modifier.semantics { heading() },
             )
             // Deux lignes au besoin : « Premier geste » ou « Chassé-croisé » ne sont plus coupés sur un petit téléphone.
-            Text(state.def.name, style = KevTheme.type.heading, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                state.def.name,
+                style = KevTheme.type.heading.copy(fontSize = HUD_NAME),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         val lanterns = pluralStringResource(Res.plurals.hud_lanterns_description, state.covered, state.covered, state.goals)
         Panel(Modifier.testTag("lanternes").clearAndSetSemantics { contentDescription = lanterns }) {
             Row(
-                Modifier.padding(horizontal = Spacing.m, vertical = Spacing.xs),
+                Modifier.padding(start = Spacing.m + Dimens.plateEdge, end = Spacing.m, top = Spacing.xs, bottom = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
             ) {
@@ -72,9 +81,17 @@ fun GameHud(
                 Text(stringResource(Res.string.hud_lanterns, state.covered, state.goals), style = KevTheme.type.number)
             }
         }
-        Column(horizontalAlignment = Alignment.End, modifier = Modifier.testTag("pas")) {
-            Text(pluralStringResource(Res.plurals.hud_moves, state.moves, state.moves), style = KevTheme.type.number)
-            state.best?.let { Text(stringResource(Res.string.hud_best, it), style = KevTheme.type.caption) }
+        Panel(Modifier.testTag("pas")) {
+            Column(
+                Modifier.padding(start = Spacing.s + Dimens.plateEdge, end = Spacing.s, top = Spacing.xxs, bottom = Spacing.xxs),
+                horizontalAlignment = Alignment.End,
+            ) {
+                Text(pluralStringResource(Res.plurals.hud_moves, state.moves, state.moves), style = KevTheme.type.number)
+                state.best?.let { Text(stringResource(Res.string.hud_best, it).uppercase(), style = KevTheme.type.caption) }
+            }
         }
     }
 }
+
+/** Le nom du quai au pochoir, assez petit pour tenir sur deux lignes à côté des compteurs. */
+private val HUD_NAME = 17.sp

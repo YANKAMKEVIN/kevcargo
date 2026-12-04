@@ -1,10 +1,7 @@
 package dev.kevin.kevcargo.ui.components
 
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -12,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,25 +16,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import dev.kevin.kevcargo.ui.theme.Dimens
 import dev.kevin.kevcargo.ui.theme.KevColors
 import dev.kevin.kevcargo.ui.theme.KevTheme
+import dev.kevin.kevcargo.ui.theme.LocalOnPaper
 import dev.kevin.kevcargo.ui.theme.Spacing
 
-/** Les rangs de bouton : HERO (le gros bouton jaune, un seul par écran), NORMAL, GHOST. */
+/** Les rangs de bouton : HERO (l'étiquette jaune, une seule par écran), NORMAL (étiquette blanche), GHOST. */
 enum class ButtonStyle { HERO, NORMAL, GHOST }
 
 /**
- * Bouton en pilule. S'enfonce sous le doigt dès la première image (ressort), joue le son d'interface
- * et un effleurement haptique. Le bouton HERO porte la seule couleur d'action du jeu : le jaune lanterne.
+ * Bouton du jeu : une étiquette de fret collée, aux coins presque droits, avec son ombre dure. Elle glisse
+ * vers son ombre sous le doigt, joue le son d'interface et un effleurement. HERO porte la seule couleur
+ * d'action, le jaune de danger ; GHOST n'est qu'un filet, pour les choix discrets. Le nom est imprimé en
+ * capitales ; le lecteur d'écran le lit tel qu'écrit.
  */
 @Composable
 fun AppButton(
@@ -52,55 +48,50 @@ fun AppButton(
     val feedback = LocalUiFeedback.current
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+    val sink by animateFloatAsState(if (pressed && enabled) 1f else 0f, tween(PRESS_MS))
     val hero = style == ButtonStyle.HERO
-    val fill =
+    val ghostInk = if (LocalOnPaper.current) KevColors.LabelInk else KevColors.Foam
+    val face =
         when (style) {
-            ButtonStyle.HERO -> Brush.verticalGradient(listOf(KevColors.LanternLight, KevColors.Lantern, KevColors.LanternDeep))
-            ButtonStyle.NORMAL -> Brush.verticalGradient(listOf(KevColors.PanelLight, KevColors.Panel))
-            ButtonStyle.GHOST -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
+            ButtonStyle.HERO -> Modifier.freightFace(KevColors.Hazard, sink = sink)
+            ButtonStyle.NORMAL -> Modifier.freightFace(KevColors.Label, KevColors.LabelInk.copy(alpha = EDGE), sink = sink)
+            ButtonStyle.GHOST -> Modifier.freightFace(KevColors.Transparent, ghostInk.copy(alpha = GHOST_EDGE), sink = sink, raised = false)
         }
-    val border =
-        when (style) {
-            ButtonStyle.HERO -> KevColors.LanternLight
-            ButtonStyle.NORMAL -> KevColors.Foam.copy(alpha = 0.28f)
-            ButtonStyle.GHOST -> KevColors.Foam.copy(alpha = 0.35f)
-        }
-    val textStyle = if (hero) KevTheme.type.hero else KevTheme.type.button
+    val ink = if (style == ButtonStyle.GHOST) ghostInk else KevColors.LabelInk
+    val textStyle = (if (hero) KevTheme.type.hero else KevTheme.type.button).copy(color = ink, textAlign = TextAlign.Center)
     Box(
         modifier =
             modifier
-                .graphicsLayer {
-                    scaleX = scale
-                    scaleY = scale
-                }.alpha(if (enabled) 1f else DISABLED_ALPHA)
-                .shadow(if (style == ButtonStyle.GHOST) 0.dp else Spacing.s, CircleShape, clip = false)
-                .clip(CircleShape)
-                .background(fill)
-                .border(if (hero) Dimens.borderThick else Dimens.border, border, CircleShape)
+                .alpha(if (enabled) 1f else DISABLED_ALPHA)
+                .then(face)
                 .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                     feedback()
                     onClick()
                 }.defaultMinSize(
                     minWidth = if (hero) Dimens.heroButtonMinWidth else Dimens.touchTarget,
                     minHeight = if (hero) Dimens.heroButtonHeight else Dimens.buttonHeight,
-                ).padding(horizontal = Spacing.xl, vertical = Spacing.s),
+                ).then(if (style == ButtonStyle.GHOST) Modifier else Modifier.freightPadding())
+                .graphicsLayer {
+                    translationX = sink * Dimens.labelDropX.toPx() * PRESS_TRAVEL
+                    translationY = sink * Dimens.labelDropY.toPx() * PRESS_TRAVEL
+                }.padding(horizontal = Spacing.l, vertical = Spacing.xs),
         contentAlignment = Alignment.Center,
     ) {
-        if (caption == null) {
-            Text(text, style = textStyle, textAlign = TextAlign.Center)
-        } else {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(text, style = textStyle, textAlign = TextAlign.Center)
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(text.uppercase(), style = textStyle, modifier = Modifier.clearAndSetSemantics { contentDescription = text })
+            if (caption != null) {
                 Text(
-                    caption,
-                    style = KevTheme.type.bodySmall.copy(color = if (hero) KevColors.Ink else KevColors.FoamDim),
-                    textAlign = TextAlign.Center,
+                    caption.uppercase(),
+                    style = KevTheme.type.tagLine.copy(color = ink, textAlign = TextAlign.Center),
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = caption },
                 )
             }
         }
     }
 }
 
-private const val PRESSED_SCALE = 0.95f
+private const val PRESS_MS = 70
+private const val PRESS_TRAVEL = 0.7f
 private const val DISABLED_ALPHA = 0.4f
+private const val EDGE = 0.16f
+private const val GHOST_EDGE = 0.55f

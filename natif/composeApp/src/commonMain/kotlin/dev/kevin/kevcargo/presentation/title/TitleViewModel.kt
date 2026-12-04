@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dev.kevin.kevcargo.domain.model.Progress
 import dev.kevin.kevcargo.domain.progress.DailyQuai
 import dev.kevin.kevcargo.domain.progress.DayClock
+import dev.kevin.kevcargo.domain.progress.Manifests
 import dev.kevin.kevcargo.domain.progress.Port
 import dev.kevin.kevcargo.domain.progress.PortState
 import dev.kevin.kevcargo.domain.progress.ProgressRules
@@ -78,6 +79,8 @@ class TitleViewModel(
             dailyName = daily.name,
             isDailyDone = DailyQuai.doneToday(p, today),
             version = deps.config.version,
+            manifest = Manifests.of(p),
+            reducedMotion = p.settings.reducedMotion,
         )
     }
 
