@@ -3,9 +3,10 @@ import { levelsOfWorld } from '../data/levels';
 import type { LevelDef } from '../data/levels';
 import { artUrl } from '../data/art';
 import { WORLDS } from '../data/worlds';
-import { completedIn, levelUnlocked, MAX_STARS, totalStars, WORLD_UNLOCK, worldUnlocked } from '../meta/progress';
+import { completedIn, levelUnlocked, totalStars, WORLD_UNLOCK, worldUnlocked } from '../meta/progress';
 import type { SaveData } from '../save/schema';
 import { h, ICONS, starsHtml } from './dom';
+import { manifeste } from './manifeste';
 
 export interface ScreenCallbacks {
   play(): void;
@@ -16,19 +17,37 @@ export interface ScreenCallbacks {
   back(): void;
 }
 
+/** Une étiquette de fret : le nom de l'action, sa ligne de manifeste et son code-barres. */
+function etiquette(id: string, nom: string, ligne: string, onclick: () => void, principal = false): HTMLElement {
+  return h('button', { class: `btn etiquette${principal ? ' btn-principal' : ''}`, id, onclick },
+    h('span', { class: 'eti-texte' }, h('span', { class: 'eti-nom' }, nom), h('small', {}, ligne)),
+    h('span', { class: 'codebarre', 'aria-hidden': 'true' }),
+  );
+}
+
+/** L'accueil : la porte du conteneur. Titre au pochoir, bande de danger, heure du port, étiquettes de fret. */
 export function renderTitle(root: HTMLElement, save: SaveData, cb: ScreenCallbacks): void {
-  const started = Object.keys(save.quais).length > 0;
+  const m = manifeste(save);
   root.replaceChildren(
-    h('div', { class: 'titre-bloc' },
-      h('p', { class: 'surtitre' }, 'Port de Brumelune · une nuit, soixante quais'),
-      h('h1', { class: 'logo' }, h('span', { class: 'logo-kev' }, 'Kev'), h('span', { class: 'logo-cargo' }, 'cargo')),
-      h('p', { class: 'accroche' }, 'Le dernier cargo part à l’aube. Range chaque caisse sur sa lanterne.'),
-      h('div', { class: 'titre-actions' },
-        h('button', { class: 'btn btn-principal', id: 'btn-jouer', onclick: () => cb.play() }, started ? 'Continuer' : 'Jouer'),
-        h('button', { class: 'btn', id: 'btn-quais', onclick: () => cb.openWorlds() }, 'Les quais'),
-        h('button', { class: 'btn btn-icone', 'aria-label': 'Réglages', id: 'btn-reglages', onclick: () => cb.settings(), html: ICONS.reglages }),
+    h('div', { class: 'porte' },
+      h('div', { class: 'porte-haut' },
+        h('p', { class: 'code-conteneur', 'aria-hidden': 'true' }, h('span', {}, 'BRMU 406012 7'), h('span', {}, '45G1 · MAX 30 480 KG')),
+        h('h1', { class: 'logo', 'aria-label': 'Kevcargo' }, h('span', { class: 'logo-kev' }, 'Kev'), h('span', { class: 'logo-cargo' }, 'cargo')),
+        h('div', { class: 'danger', 'aria-hidden': 'true' }),
+        h('div', { class: 'plaque' },
+          h('span', {}, 'Port de Brumelune'),
+          h('b', { class: 'plaque-heure' }, m.heure),
+          h('span', {}, m.monde),
+        ),
       ),
-      h('p', { class: 'titre-stats' }, started ? `★ ${totalStars(save)} / ${MAX_STARS}` : consigneAccueil(auClavier())),
+      h('div', { class: 'porte-bas' },
+        h('div', { class: 'titre-actions' },
+          etiquette('btn-jouer', m.verbe, m.prochain, () => cb.play(), true),
+          etiquette('btn-quais', 'Les quais', m.ranges, () => cb.openWorlds()),
+          etiquette('btn-reglages', 'Réglages', 'Son · confort', () => cb.settings()),
+        ),
+        h('p', { class: 'titre-stats' }, m.commence ? m.etoiles : consigneAccueil(auClavier())),
+      ),
     ),
   );
 }

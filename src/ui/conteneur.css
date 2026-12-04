@@ -1,0 +1,185 @@
+/* Kevcargo — direction artistique : la porte du conteneur. Tôle ondulée orange, titre au pochoir,
+   bande de danger jaune et noire, étiquettes de fret à code-barres, heure du port en afficheur.
+   Chargé après styles.css : ce fichier pose la matière, styles.css garde la mise en page. */
+:root {
+  --tole: #c4472d;
+  --tole-ombre: #7e2a18;
+  --danger: #f4c20d;
+  --noir: #111111;
+  --marine: #0e1a2b;
+  --etiquette: #f7f5ee;
+  --titre: 'Saira Stencil One', 'Arial Black', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --hachures: repeating-linear-gradient(-45deg, var(--danger) 0 14px, var(--noir) 14px 28px);
+}
+
+/* ——— Étiquettes : tous les boutons du jeu ——— */
+.btn {
+  font: 700 0.92rem/1.1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--noir);
+  background: var(--etiquette);
+  border-radius: 3px;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.42);
+}
+.btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.42); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn-principal { background: var(--danger); box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.5); }
+.btn-principal:active { box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); }
+.btn-icone { border-radius: 3px; }
+.btn-danger { background: #f0b5a6; box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.42); }
+
+/* ——— Accueil : la porte ——— */
+#titre {
+  padding: 0;
+  text-align: left;
+  align-items: stretch;
+  justify-content: flex-start;
+  background-color: var(--tole);
+  background-image:
+    radial-gradient(ellipse at 18% 96%, rgba(70, 28, 10, 0.55), transparent 42%),
+    radial-gradient(ellipse at 92% 28%, rgba(70, 28, 10, 0.34), transparent 30%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 3px, transparent 3px 14px, rgba(255, 255, 255, 0.1) 14px 16px, transparent 16px 27px);
+}
+.porte {
+  flex: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+}
+.porte-haut { display: flex; flex-direction: column; gap: 10px; }
+.porte-bas { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.code-conteneur { margin: 0; display: flex; flex-direction: column; align-items: flex-end; font: 700 0.72rem/1.4 var(--mono); letter-spacing: 0.06em; color: #fff; }
+.logo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font: 400 clamp(3.6rem, 21vw, 5.6rem) / 0.86 var(--titre);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  filter: none;
+}
+.logo-kev,
+.logo-cargo { color: #fff; }
+/* La peinture au pochoir n'est jamais pleine : léger manque en bas des lettres. */
+.logo span { -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.82)); mask-image: linear-gradient(180deg, #000 72%, rgba(0, 0, 0, 0.82)); }
+.danger { height: 16px; margin: 4px calc(-1 * max(18px, env(safe-area-inset-left))) 2px; background: var(--hachures); }
+.plaque {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--marine);
+  border-left: 4px solid var(--danger);
+  font: 700 0.72rem/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.plaque-heure {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font: 400 1.7rem/1 var(--titre);
+  color: var(--danger);
+  white-space: nowrap;
+  animation: afficheur 2s steps(1) infinite;
+}
+@keyframes afficheur { 50% { opacity: 0.6; } }
+
+.titre-actions { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; }
+.etiquette {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px;
+  gap: 10px;
+  align-items: center;
+  justify-content: stretch;
+  text-align: left;
+  min-height: 56px;
+  padding: 9px 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.eti-texte { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.eti-nom { font: 700 1rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.03em; }
+.etiquette small { font: 500 0.68rem/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.codebarre { height: 32px; background: repeating-linear-gradient(90deg, var(--noir) 0 2px, transparent 2px 3px, var(--noir) 3px 6px, transparent 6px 8px, var(--noir) 8px 9px, transparent 9px 12px); }
+.etiquette.btn-principal { min-height: 68px; transform: rotate(-1deg); }
+.etiquette.btn-principal .eti-nom { font: 400 1.75rem/0.95 var(--titre); letter-spacing: 0.01em; }
+.etiquette.btn-principal:active { transform: rotate(-1deg) translate(2px, 3px); }
+.titre-stats { margin: 0; font: 700 0.78rem/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+
+/* Téléphone couché et grands écrans : le titre à gauche, les étiquettes à droite. */
+@media (orientation: landscape) and (min-width: 600px) {
+  .porte { max-width: 980px; flex-direction: row; align-items: center; gap: clamp(18px, 5vw, 64px); }
+  .porte-haut,
+  .porte-bas { flex: 1; min-width: 0; margin-top: 0; }
+  .danger { margin-inline: 0; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .logo { font-size: clamp(2.6rem, 17vh, 3.6rem); flex-direction: row; gap: 0.18em; }
+  .code-conteneur { flex-direction: row; justify-content: flex-end; gap: 1.2em; }
+  .etiquette { min-height: 48px; padding-block: 6px; }
+  .etiquette.btn-principal { min-height: 56px; }
+  .etiquette.btn-principal .eti-nom { font-size: 1.4rem; }
+}
+
+/* ——— Le reste du port parle le même langage ——— */
+.entete h2,
+.hud-centre h2,
+.carte h2 { font-family: var(--titre); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+.entete-etoiles,
+.entete-titres p,
+.hud-centre p { font-family: var(--mono); letter-spacing: 0.03em; }
+.entete-etoiles { color: var(--danger); }
+
+.carte-monde { border-radius: 4px; border-left: 8px solid var(--accent); }
+.monde-num { font-family: var(--titre); font-weight: 400; }
+.monde-nom { font-family: var(--titre); font-weight: 400; text-transform: uppercase; font-size: 1.25rem; }
+.monde-heure,
+.monde-prog { font-family: var(--mono); }
+
+.tuile-quai { border-radius: 4px; background: var(--etiquette); color: var(--noir); box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.42); border-top: 8px solid var(--noir); }
+.tuile-quai.fait { background: var(--etiquette); border-top-color: var(--danger); }
+.quai-num { font-family: var(--titre); font-weight: 400; font-size: 2rem; }
+.quai-nom { font-family: var(--mono); font-weight: 500; font-size: 0.74rem; text-transform: uppercase; }
+
+.compteurs span { border-radius: 3px; background: var(--marine); border: 0; border-left: 3px solid var(--danger); font-family: var(--mono); text-transform: uppercase; font-size: 0.74rem; letter-spacing: 0.04em; backdrop-filter: none; }
+.compteurs b { font-family: var(--titre); font-weight: 400; font-size: 1.05rem; }
+.compteurs .lanternes b { color: var(--danger); }
+
+/* Fenêtres : un bordereau de fret, bande de danger en tête. */
+.carte { border-radius: 4px; background: var(--etiquette); color: var(--noir); box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.45); padding-top: 34px; }
+.carte::before { inset: 0 0 auto; height: 14px; border: 0; border-radius: 0; background: var(--hachures); }
+.carte-sur { font-family: var(--mono); color: var(--tole-ombre); }
+.chiffres strong { font-family: var(--titre); font-weight: 400; }
+.chiffres span,
+.note { font-family: var(--mono); color: #55524a; }
+.fin-image { border-radius: 0; margin-top: -20px; }
+.reglage input[type='range'],
+.reglage input[type='checkbox'] { accent-color: var(--tole); }
+
+#toast { border-radius: 3px; background: var(--marine); border-left: 4px solid var(--danger); font-family: var(--mono); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+body.mouvement-reduit .plaque-heure { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .plaque-heure { animation: none; }
+}
+
+/* Écrans étroits : la barre d'actions et les en-têtes tiennent sans déborder. */
+.barre { flex-wrap: nowrap; padding-inline: 8px; }
+.barre .btn { min-width: 0; flex: 0 1 auto; }
+@media (max-width: 380px) {
+  .barre { gap: 6px; }
+  .barre .btn { flex: 1 1 0; padding-inline: 6px; font-size: 0.7rem; letter-spacing: 0; gap: 4px; }
+  .entete h2 { font-size: 1.15rem; }
+}
+@media (max-width: 340px) {
+  .barre .btn { font-size: 0.62rem; }
+  .barre .btn svg { width: 14px; height: 14px; }
+}
