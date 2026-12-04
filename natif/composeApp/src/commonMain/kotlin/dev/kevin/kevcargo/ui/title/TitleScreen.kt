@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +33,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevcargo.presentation.title.PortSummary
 import dev.kevin.kevcargo.presentation.title.TitleEvent
@@ -107,11 +110,13 @@ fun TitleScreenContent(
                             translationY = (1 - rise.value) * RISE_PX
                         },
             ) {
-                Text(
+                // Le nom garde de l'air sur les côtés : il se réduit au lieu de remplir tout l'écran.
+                BasicText(
                     stringResource(Res.string.title_name),
-                    style = KevTheme.type.display,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.semantics { heading() },
+                    style = KevTheme.type.display.copy(textAlign = TextAlign.Center),
+                    maxLines = 1,
+                    autoSize = TextAutoSize.StepBased(minFontSize = TITLE_MIN_SP.sp, maxFontSize = TITLE_MAX_SP.sp),
+                    modifier = Modifier.fillMaxWidth(TITLE_WIDTH).semantics { heading() },
                 )
                 Text(stringResource(Res.string.title_tagline), style = KevTheme.type.quote, textAlign = TextAlign.Center)
             }
@@ -248,6 +253,9 @@ private fun StreakLantern(
 private const val RISE_MS = 500
 private const val RISE_PX = 40f
 private const val TITLE_TOP = 0.13f
+private const val TITLE_WIDTH = 0.8f
+private const val TITLE_MIN_SP = 34
+private const val TITLE_MAX_SP = 48
 
 /** Centre du gros bouton : aux trois quarts de la hauteur, sous le pouce. */
 private const val HERO_CENTER = 0.75f
