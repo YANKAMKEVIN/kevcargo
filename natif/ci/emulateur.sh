@@ -19,11 +19,19 @@ fi
 if adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime: Process: $PKG" > "$OUT/crash.txt"; then
   echo "::error::Plantage de la version release"; cat "$OUT/crash.txt"; adb logcat -d > "$OUT/logcat.txt"; exit 1
 fi
+adb shell am force-stop "$PKG" || true
 adb uninstall "$PKG"
 
 echo "== Parcours instrumenté (debug)"
 adb install -r apk/kevcargo-natif-debug.apk
 adb install -r apk/kevcargo-natif-tests.apk
+# Sur un émulateur fraîchement démarré, le premier lancement d'un APK debug non compilé peut
+# dépasser le délai d'attache de l'instrumentation (« failed to attach »). On compile d'avance
+# l'appli et les tests, puis on attend que le système soit au repos.
+adb shell cmd package compile -m speed -f "$PKG" || true
+adb shell cmd package compile -m speed -f "$PKG.test" || true
+adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+adb shell am wait-for-broadcast-idle 2>/dev/null || sleep 5
 set +e
 adb shell am instrument -w -r "$PKG.test/androidx.test.runner.AndroidJUnitRunner" | tee "$OUT/instrumentation.txt"
 set -e
