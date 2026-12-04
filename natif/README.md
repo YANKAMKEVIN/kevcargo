@@ -28,6 +28,22 @@ glissades, pontons, vannes, solutions, enveloppe de sauvegarde octet pour octet)
 `core/src/jvmTest` rejouent ces fixtures en Kotlin. `tests/unit/natif-fixtures.test.ts` échoue si `spec/`
 n'est plus à jour. Les sons sont rendus par `npm run natif:sons`.
 
+## Direction artistique : la porte du conteneur
+
+La même que le jeu web (`src/ui/conteneur.css`). L'accueil est la porte d'un conteneur : tôle ondulée
+orange dessinée sur Canvas (`ui/components/Freight.kt`), code du conteneur, KEV / CARGO au pochoir, bande
+de danger, plaque marine du port avec l'heure du monde en cours, puis une ouverture découpée dans la tôle
+sur le jeune docker en ciré jaune (cadrage `DockerFraming`, vérifié debout et couché). Les boutons sont des
+étiquettes de fret blanc cassé à ombre dure ; la jaune, posée de travers au dessin seulement, charge ou
+reprend le prochain quai. Les fenêtres sont des bordereaux (bande de danger en tête), les tuiles de quai
+du papier à filet noir (jaune une fois rangé), les compteurs et le message des plaques marine.
+
+Ce que dit la porte vient de la sauvegarde par une fonction pure du domaine, `Manifests.of`
+(`core/…/progress/Manifest.kt`, testée), équivalent de `src/ui/manifeste.ts`.
+
+Polices embarquées, sous licence SIL OFL 1.1 (textes dans `composeResources/files/licences`) : Saira
+Stencil One (pochoir), IBM Plex Mono 500 et 700 (imprimé), Nunito (phrases).
+
 ## Plateau
 
 `presentation/board/BoardScene` (Kotlin pur, testé) tient les positions interpolées, les pontons, les

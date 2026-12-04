@@ -30,6 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -47,6 +49,7 @@ import dev.kevin.kevcargo.resources.toast_hint_cost
 import dev.kevin.kevcargo.resources.toast_impasse
 import dev.kevin.kevcargo.resources.toast_no_hint
 import dev.kevin.kevcargo.ui.components.KevIcons
+import dev.kevin.kevcargo.ui.components.navyPlate
 import dev.kevin.kevcargo.ui.theme.Dimens
 import dev.kevin.kevcargo.ui.theme.KevColors
 import dev.kevin.kevcargo.ui.theme.KevTheme
@@ -128,22 +131,25 @@ fun GameToast(
                 ToastKind.NO_HINT -> Res.string.toast_no_hint
                 ToastKind.HINT_COST -> Res.string.toast_hint_cost
             }
-        val shape = RoundedCornerShape(Dimens.cardRadius)
+        // La plaque marine au filet jaune, texte imprimé en capitales ; le lecteur d'écran lit la phrase.
+        val phrase = stringResource(text)
         Text(
-            stringResource(text),
-            style = KevTheme.type.body,
+            phrase.uppercase(),
+            style = KevTheme.type.mono.copy(fontSize = KevTheme.type.tag.fontSize * TOAST_SCALE),
             textAlign = TextAlign.Center,
             modifier =
                 Modifier
                     .widthIn(max = Dimens.toastMaxWidth)
-                    .clip(shape)
-                    .background(KevColors.Deep)
-                    .border(Dimens.border, KevColors.Foam.copy(alpha = 0.3f), shape)
-                    .padding(horizontal = Spacing.l, vertical = Spacing.m)
-                    .semantics { liveRegion = LiveRegionMode.Polite }
-                    .testTag("message"),
+                    .navyPlate()
+                    .padding(start = Spacing.l + Dimens.plateEdge, end = Spacing.l, top = Spacing.m, bottom = Spacing.m)
+                    .testTag("message")
+                    .clearAndSetSemantics {
+                        contentDescription = phrase
+                        liveRegion = LiveRegionMode.Polite
+                    },
         )
     }
 }
 
 private const val TOAST_MS = 3200L
+private const val TOAST_SCALE = 0.82f
