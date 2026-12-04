@@ -15,9 +15,9 @@ data class WorldCardUiState(
     val isUnlocked: Boolean,
     /** Quais du monde précédent qu'il reste à ranger pour ouvrir celui-ci (0 s'il est ouvert). */
     val toUnlock: Int,
+    val accent: Long,
     /** Le monde précédent, à nommer quand il est lui-même encore fermé (sinon `null`). */
     val afterWorld: String? = null,
-    val accent: Long,
 )
 
 /** Un tampon de destination : obtenu quand le cargo est parti. */
