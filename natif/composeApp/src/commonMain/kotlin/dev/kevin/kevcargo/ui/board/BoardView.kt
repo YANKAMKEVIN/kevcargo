@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -41,6 +42,7 @@ import dev.kevin.kevcargo.domain.model.Dir
 import dev.kevin.kevcargo.presentation.board.BoardGeometry
 import dev.kevin.kevcargo.presentation.board.BoardScene
 import dev.kevin.kevcargo.presentation.board.BoardSnapshot
+import dev.kevin.kevcargo.presentation.board.FramePacing
 import dev.kevin.kevcargo.presentation.game.DeadlockUiState
 import dev.kevin.kevcargo.presentation.game.HintUiState
 import dev.kevin.kevcargo.resources.Res
@@ -51,6 +53,9 @@ import dev.kevin.kevcargo.resources.dir_left
 import dev.kevin.kevcargo.resources.dir_right
 import dev.kevin.kevcargo.resources.dir_up
 import dev.kevin.kevcargo.ui.theme.Dimens
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -94,7 +99,7 @@ fun BoardView(
     SceneClock(scene, board, fast, clock)
     val covered = board.state.crates.count { def.level.goal[it.pos] }
     val description = stringResource(Res.string.board_description)
-    val status = stringResource(Res.string.board_state, covered, def.level.goals.size)
+    val status = pluralStringResource(Res.plurals.board_state, covered, covered, def.level.goals.size)
     BoxWithConstraints(modifier) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
@@ -157,7 +162,8 @@ private fun dirOf(d: Offset): Dir =
     }
 
 /**
- * Horloge de la scène. En jeu : une image à la fois (l'eau, les lanternes et Kev vivent en continu).
+ * Horloge de la scène. En jeu : une image à la fois pendant un mouvement, cadence réduite au repos
+ * (l'eau et les lanternes vivent encore), plus rien avec les animations réduites (voir [FramePacing]).
  * En mode rapide (parcours automatisés) : aucune boucle, recalage à chaque changement.
  */
 @Composable
@@ -180,10 +186,20 @@ private fun SceneClock(
     }
     LaunchedEffect(scene) {
         while (true) {
+            var busy = false
             withInfiniteAnimationFrameMillis { now ->
                 scene.sync(latest, now)
                 scene.tick(now)
                 clock.longValue = now
+                busy = scene.isBusy(now)
+            }
+            when (val pause = FramePacing.pauseAfterFrame(busy, scene.reducedMotion)) {
+                null -> {
+                    val shown = latest
+                    snapshotFlow { latest }.first { it != shown }
+                }
+                0L -> Unit
+                else -> delay(pause)
             }
         }
     }

@@ -54,9 +54,10 @@ fun GameHud(
                 style = KevTheme.type.label,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(state.def.name, style = KevTheme.type.heading, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // Deux lignes au besoin : « Premier geste » ou « Chassé-croisé » ne sont plus coupés sur un petit téléphone.
+            Text(state.def.name, style = KevTheme.type.heading, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        val lanterns = pluralStringResource(Res.plurals.hud_lanterns_description, state.goals, state.covered, state.goals)
+        val lanterns = pluralStringResource(Res.plurals.hud_lanterns_description, state.covered, state.covered, state.goals)
         Panel(Modifier.testTag("lanternes").clearAndSetSemantics { contentDescription = lanterns }) {
             Row(
                 Modifier.padding(horizontal = Spacing.m, vertical = Spacing.xs),

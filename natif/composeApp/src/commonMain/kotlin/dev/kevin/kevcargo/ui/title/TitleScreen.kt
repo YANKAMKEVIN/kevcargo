@@ -42,6 +42,7 @@ import dev.kevin.kevcargo.resources.cargo_all_gone
 import dev.kevin.kevcargo.resources.cargo_deck_description
 import dev.kevin.kevcargo.resources.cargo_to_next
 import dev.kevin.kevcargo.resources.lantern_light
+import dev.kevin.kevcargo.resources.lantern_name
 import dev.kevin.kevcargo.resources.lantern_state_lit
 import dev.kevin.kevcargo.resources.lantern_state_unlit
 import dev.kevin.kevcargo.resources.lantern_streak
@@ -170,6 +171,7 @@ private fun SecondaryRow(
             stringResource(if (state.isDailyDone) Res.string.title_daily_done else Res.string.title_daily),
             { onEvent(TitleEvent.DailyClicked) },
             Modifier.weight(1f).testTag("quai-du-jour"),
+            caption = stringResource(Res.string.title_quai, state.dailyNumber),
         )
     }
 }
@@ -183,7 +185,7 @@ private fun NextReward(
     val text = cargoProgressText(port)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         if (port.destination != null) {
-            CargoDeck(port.onDeck, port.size, stringResource(Res.string.cargo_deck_description, port.onDeck, port.size))
+            CargoDeck(port.onDeck, port.size, pluralStringResource(Res.plurals.cargo_deck_description, port.onDeck, port.onDeck, port.size))
         }
         Text(text, style = KevTheme.type.bodySmall, textAlign = TextAlign.Center)
     }
@@ -220,6 +222,8 @@ private fun StreakLantern(
 ) {
     val feedback = LocalUiFeedback.current
     val label = stringResource(Res.string.lantern_light)
+    // Une fois allumée, la lanterne n'invite plus à l'allumer : le lecteur d'écran dit ce qu'elle est.
+    val name = if (state.canLight) label else stringResource(Res.string.lantern_name)
     val lit = stringResource(if (state.canLight) Res.string.lantern_state_unlit else Res.string.lantern_state_lit)
     val streak = pluralStringResource(Res.plurals.lantern_streak, state.streak, state.streak)
     Row(
@@ -232,7 +236,7 @@ private fun StreakLantern(
                     feedback()
                     onEvent(TitleEvent.LanternClicked)
                 }.semantics(mergeDescendants = true) {
-                    contentDescription = label
+                    contentDescription = name
                     stateDescription = "$lit, $streak"
                 }.testTag("lanterne"),
     ) {

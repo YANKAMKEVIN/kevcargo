@@ -29,12 +29,16 @@
     <string name="title_daily_done">Quai du jour rangé</string>
     <string name="title_footnote">Sans pub, sans compte · v%1$s</string>
     <string name="cargo_all_gone">Tous les cargos ont pris la mer.</string>
-    <string name="cargo_deck_description">Pont du cargo : %1$d conteneurs sur %2$d</string>
+    <plurals name="cargo_deck_description">
+        <item quantity="one">Pont du cargo : %1$d conteneur sur %2$d</item>
+        <item quantity="other">Pont du cargo : %1$d conteneurs sur %2$d</item>
+    </plurals>
     <plurals name="cargo_to_next">
         <item quantity="one">Encore %1$d quai avant le départ pour %2$s</item>
         <item quantity="other">Encore %1$d quais avant le départ pour %2$s</item>
     </plurals>
     <string name="lantern_light">Allumer la lanterne du jour</string>
+    <string name="lantern_name">Lanterne du jour</string>
     <string name="lantern_state_lit">allumée aujourd’hui</string>
     <string name="lantern_state_unlit">éteinte</string>
     <plurals name="lantern_streak">
@@ -57,6 +61,7 @@
     <string name="stamp_earned">tampon obtenu</string>
     <string name="stamp_missing">tampon à gagner</string>
     <string name="world_locked_state">verrouillé</string>
+    <string name="world_locked_after">S’ouvre après « %1$s »</string>
     <string name="world_progress">%1$d / %2$d quais · %3$d / %4$d étoiles</string>
     <plurals name="world_locked">
         <item quantity="one">Range encore %1$d quai pour ouvrir</item>
@@ -93,7 +98,10 @@
 
     <!-- Plateau -->
     <string name="board_description">Le quai. Glisse le doigt pour déplacer Kev.</string>
-    <string name="board_state">%1$d lanternes allumées sur %2$d</string>
+    <plurals name="board_state">
+        <item quantity="one">%1$d lanterne allumée sur %2$d</item>
+        <item quantity="other">%1$d lanternes allumées sur %2$d</item>
+    </plurals>
     <string name="dir_up">Un pas vers le haut</string>
     <string name="dir_down">Un pas vers le bas</string>
     <string name="dir_left">Un pas vers la gauche</string>

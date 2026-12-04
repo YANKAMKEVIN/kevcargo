@@ -52,6 +52,7 @@ class PortViewModel(
         val total = Levels.ofWorld(w.id).size
         val unlocked = ProgressRules.worldUnlocked(p, w.id)
         val previous = Worlds.ALL.getOrNull(index - 1)
+        val previousLocked = previous != null && !ProgressRules.worldUnlocked(p, previous.id)
         val needed =
             if (unlocked || previous == null) {
                 0
@@ -70,6 +71,7 @@ class PortViewModel(
             maxStars = total * ProgressRules.MAX_STARS_PER_LEVEL,
             isUnlocked = unlocked,
             toUnlock = needed,
+            afterWorld = if (!unlocked && previousLocked) previous?.name else null,
             accent = w.palette.accent,
         )
     }

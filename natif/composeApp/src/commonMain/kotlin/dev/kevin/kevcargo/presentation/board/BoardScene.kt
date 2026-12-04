@@ -7,6 +7,7 @@ import dev.kevin.kevcargo.domain.model.Level
 import dev.kevin.kevcargo.domain.model.MoveResult
 import dev.kevin.kevcargo.domain.rules.Rules
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -215,6 +216,7 @@ class BoardScene(
         lastTick = now
         val target = if (Rules.gatesOpen(level, state)) 1f else 0f
         gateOpen += (target - gateOpen) * min(1f, dt * if (reducedMotion) GATE_SNAP else GATE_SPEED)
+        if (abs(target - gateOpen) < GATE_SETTLED) gateOpen = target
         sinkCrates(now)
         lightLanterns(now)
         rings.removeAll { now - it.at >= Lighting.RING_MS }
@@ -253,7 +255,7 @@ class BoardScene(
     /** Quelque chose bouge encore (pas, glissade, particules, onde, aube) ? */
     fun isBusy(now: Long): Boolean =
         !player.done(now) || crates.values.any { !it.tween.done(now) } || particles.isNotEmpty() || rings.isNotEmpty() ||
-            (cheerAt != NEVER && now - cheerAt < Lighting.DAWN_MS)
+            (cheerAt != NEVER && now - cheerAt < Lighting.DAWN_MS) || gateOpen != (if (Rules.gatesOpen(level, state)) 1f else 0f)
 
     private fun burst(
         cell: Int,
@@ -319,5 +321,6 @@ class BoardScene(
         private const val MAX_DT = 0.05f
         private const val GATE_SPEED = 12f
         private const val GATE_SNAP = 60f
+        private const val GATE_SETTLED = 0.002f
     }
 }

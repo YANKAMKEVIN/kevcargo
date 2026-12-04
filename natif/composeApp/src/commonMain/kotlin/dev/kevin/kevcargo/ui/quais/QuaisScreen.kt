@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
@@ -115,7 +116,8 @@ private fun QuaiTile(
                     contentDescription = description
                     stateDescription = status
                     role = Role.Button
-                    // Le nettoyage efface aussi l'action de la carte : on la redonne au lecteur d'écran.
+                    // Le nettoyage efface aussi l'action et l'état de la carte : on les redonne au lecteur d'écran.
+                    if (!tile.isUnlocked) disabled()
                     if (tile.isUnlocked) {
                         onClick {
                             onClick()
