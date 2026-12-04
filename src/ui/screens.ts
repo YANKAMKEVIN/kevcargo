@@ -25,7 +25,7 @@ function etiquette(id: string, nom: string, ligne: string, onclick: () => void, 
   );
 }
 
-/** L'accueil : la porte du conteneur. Titre au pochoir, bande de danger, heure du port, étiquettes de fret. */
+/** L'accueil : la porte du conteneur, entrouverte sur le quai où le docker pousse sa caisse. Titre au pochoir, bande de danger, heure du port, étiquettes de fret. */
 export function renderTitle(root: HTMLElement, save: SaveData, cb: ScreenCallbacks): void {
   const m = manifeste(save);
   root.replaceChildren(
@@ -40,6 +40,7 @@ export function renderTitle(root: HTMLElement, save: SaveData, cb: ScreenCallbac
           h('span', {}, m.monde),
         ),
       ),
+      h('div', { class: 'ouverture' }, h('img', { src: `${import.meta.env.BASE_URL}assets/titre.webp`, alt: 'Un jeune docker en ciré jaune pousse une caisse sur le quai, au crépuscule', decoding: 'async' })),
       h('div', { class: 'porte-bas' },
         h('div', { class: 'titre-actions' },
           etiquette('btn-jouer', m.verbe, m.prochain, () => cb.play(), true),

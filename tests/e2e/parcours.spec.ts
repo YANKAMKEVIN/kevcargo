@@ -25,6 +25,9 @@ test('parcours : titre, apprentissage, premier quai, sauvegarde', async ({ page,
   await page.goto('/');
   await expect(page.locator('.logo')).toBeVisible();
   await expect(page.locator('#btn-jouer .eti-nom')).toHaveText('Charger');
+  // Le jeune docker reste visible à l'accueil, par l'ouverture de la porte.
+  await expect(page.locator('.ouverture img')).toBeVisible();
+  expect(await page.locator('.ouverture img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
   // Au doigt, l'accueil ne parle pas du clavier ; à l'ordinateur, il donne les touches.
   if (isMobile) await expect(page.locator('.titre-stats')).toHaveText(/doigt/);
   else await expect(page.locator('.titre-stats')).toHaveText(/ZQSD/);
