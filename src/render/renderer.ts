@@ -8,7 +8,8 @@ import type { GameState } from '../sim/state';
 import { drawContainer, drawIceCrate, drawPlanks, drawWallBlock, drawWoodCrate, rgba } from './painter';
 import { bloom, dawnLift, drawRing, NightLayer, nightDepth, type Light } from './lighting';
 import { Particles } from './particles';
-import { drawDocker, drawGate, drawGoal, drawPlate, drawPontoon, drawWater } from './props';
+import { drawDocker, drawGate, drawPlate, drawPontoon, drawWater } from './props';
+import { drawLantern, drawLanternSlot, flameLevel, lanternRise, stride } from './lantern';
 
 interface Tween {
   fx: number;
@@ -81,7 +82,7 @@ export class BoardRenderer {
     this.canvas.width = Math.round(W * this.dpr);
     this.canvas.height = Math.round(H * this.dpr);
     const { w, h } = def.level;
-    this.s = Math.floor(clamp(Math.min(W / w, (H - 8) / (h + 0.35)), 18, 84));
+    this.s = Math.floor(clamp(Math.min(W / w, (H - 8) / (h + 0.35)), 18, 104));
     this.depth = Math.round(this.s * 0.3);
     this.ox = Math.round((W - w * this.s) / 2);
     this.oy = Math.round((H - h * this.s + this.depth) / 2);
@@ -355,11 +356,18 @@ export class BoardRenderer {
       if (at !== undefined && now >= at) drawPontoon(ctx, x, y, s, pal, t, (now - at) / 1000);
       else drawWater(ctx, x, y, s, pal, t, wc);
     }
-    for (const g of lv.goals) drawGoal(ctx, (g % w) * s, Math.floor(g / w) * s, s, pal, t, occupied.has(g));
+    for (const g of lv.goals) drawLanternSlot(ctx, (g % w) * s, Math.floor(g / w) * s, s, pal.accent, t, g, this.reducedMotion);
     for (const p of lv.plates) drawPlate(ctx, (p % w) * s, Math.floor(p / w) * s, s, occupied.has(p) || st.player === p, pal);
     // rangées de l'arrière vers l'avant
     const ents: { y: number; draw: () => void }[] = [];
     const litCells = new Set<number>();
+    // lanternes éteintes, posées au sol (dessinées avant les caisses qui glissent dessus)
+    for (const g of lv.goals) {
+      if (occupied.has(g)) continue;
+      const gx = g % w;
+      const gy = Math.floor(g / w);
+      ents.push({ y: gy, draw: () => drawLantern(ctx, (gx + 0.5) * s, (gy + 0.72) * s, s * 0.5, flameLevel(false, t, g), pal.glow) });
+    }
     for (const cv of this.crates.values()) {
       const k = easeOutCubic(clamp((now - cv.t0) / cv.dur, 0, 1));
       const x = cv.fx + (cv.tx - cv.fx) * k;
@@ -373,14 +381,22 @@ export class BoardRenderer {
       const cell = Math.round(cv.ty) * w + Math.round(cv.tx);
       const lit = k >= 1 && !!lv.goal[cell];
       if (lit) litCells.add(cell);
-      ents.push({ y, draw: () => (cv.kind === 'bois' ? drawWoodCrate(ctx, x * s, y * s, s, this.depth, lit, pal.glow) : drawIceCrate(ctx, x * s, y * s, s, this.depth, lit, pal.glow, t)) });
+      ents.push({ y, draw: () => {
+        if (cv.kind === 'bois') drawWoodCrate(ctx, x * s, y * s, s, this.depth, lit, pal.glow);
+        else drawIceCrate(ctx, x * s, y * s, s, this.depth, lit, pal.glow, t);
+        if (!lit) return;
+        // la lanterne monte sur la caisse et s'embrase
+        const rise = lanternRise(now - (this.litSince.get(cell) ?? now), this.reducedMotion);
+        const top = y * s - this.depth + s * 0.08;
+        drawLantern(ctx, (x + 0.5) * s, top + s * 0.62, s * 0.62 * Math.max(0.05, rise), flameLevel(true, t, cell), pal.glow);
+      } });
     }
     const pk = easeOutCubic(clamp((now - this.player.t0) / this.player.dur, 0, 1));
     const px = this.player.fx + (this.player.tx - this.player.fx) * pk;
     const py = this.player.fy + (this.player.ty - this.player.fy) * pk;
     const pushT = clamp((this.player.pushUntil - now) / 200, 0, 1);
     const cheer = this.cheerAt ? clamp((now - this.cheerAt) / 1200, 0, 1) : 0;
-    ents.push({ y: py + 0.01, draw: () => drawDocker(ctx, px * s, py * s, s, this.player.face, t, pushT, cheer > 0 && cheer < 1 ? cheer : 0) });
+    ents.push({ y: py + 0.01, draw: () => drawDocker(ctx, px * s, py * s, s, this.player.face, t, pushT, cheer > 0 && cheer < 1 ? cheer : 0, this.reducedMotion ? 0 : stride(pk)) });
     for (let y = 0; y < h; y++) {
       const row = this.rows[y];
       if (row) ctx.drawImage(row, 0, (y - 1) * s + s - this.depth, w * s, s + this.depth);
