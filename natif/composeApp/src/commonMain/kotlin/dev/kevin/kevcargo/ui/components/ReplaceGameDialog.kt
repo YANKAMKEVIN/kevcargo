@@ -54,7 +54,7 @@ fun Scrim(
     ) { content() }
 }
 
-/** Fenêtre qui surgit avec un petit rebond. */
+/** Fenêtre qui surgit avec un petit rebond : un bordereau de fret, bande de danger en tête. */
 @Composable
 fun PopCard(
     modifier: Modifier = Modifier,
@@ -62,7 +62,7 @@ fun PopCard(
 ) {
     val pop = remember { Animatable(POP_FROM) }
     LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) }
-    Panel(
+    FreightSlip(
         modifier
             .widthIn(max = Dimens.menuMaxWidth)
             .fillMaxWidth()
@@ -71,7 +71,7 @@ fun PopCard(
                 scaleY = pop.value
             }.pointerInput(Unit) { detectTapGestures { } },
     ) {
-        Box(Modifier.padding(Spacing.xl)) { content() }
+        Box(Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = Spacing.xl, top = Spacing.m)) { content() }
     }
 }
 

@@ -3,8 +3,9 @@ package dev.kevin.kevcargo.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Palette de la direction artistique : la nuit du port (bleus profonds), l'écume (texte) et la lumière
- * des lanternes. Une seule couleur d'action : le jaune lanterne.
+ * Palette de la direction artistique « la porte du conteneur » : tôle ondulée orange, jaune de danger,
+ * étiquettes de fret blanc cassé et plaques marine, posées sur la nuit du port (bleus profonds, écume,
+ * lumière des lanternes). Une seule couleur d'action : le jaune de danger.
  */
 object KevColors {
     val Deep = Color(0xFF0A1024)
@@ -24,4 +25,24 @@ object KevColors {
     val Ink = Color(0xFF2A1D08)
     val Scrim = Color(0xC7070B1C)
     val Transparent = Color.Transparent
+
+    /** La tôle ondulée du conteneur et l'ombre de ses ondes. */
+    val Sheet = Color(0xFFC4472D)
+    val SheetShade = Color(0xFF7E2A18)
+    val Rust = Color(0xFF461C0A)
+
+    /** Le jaune de la bande de danger, de l'étiquette principale et de l'heure du port. */
+    val Hazard = Color(0xFFF4C20D)
+    val Tar = Color(0xFF111111)
+
+    /** La plaque du port, les compteurs, le message flottant. */
+    val Navy = Color(0xFF0E1A2B)
+
+    /** Le papier des étiquettes et des bordereaux, et son encre. */
+    val Label = Color(0xFFF7F5EE)
+    val LabelInk = Color(0xFF111111)
+    val LabelMuted = Color(0xFF55524A)
+
+    /** L'ombre dure, décalée, que jette une étiquette collée. */
+    val HardShadow = Color(0x6B000000)
 }

@@ -53,4 +53,38 @@ object Dimens {
     val swipeStart = 14.dp
     val introArt = 120.dp
     val toastMaxWidth = 420.dp
+
+    // La porte du conteneur.
+
+    /** Décalage de l'ombre dure d'une étiquette, et de celle d'un bordereau. */
+    val labelDropX = 3.dp
+    val labelDropY = 4.dp
+    val slipDropX = 6.dp
+    val slipDropY = 8.dp
+    val labelCorner = 3.dp
+    val labelBorder = 1.5.dp
+
+    /** L'étiquette principale de l'accueil (sa note comprise), et les autres. */
+    val tagMain = 70.dp
+    val tag = 56.dp
+    val barcodeWidth = 52.dp
+    val barcodeHeight = 30.dp
+    val hazardBand = 10.dp
+    val hazardStripe = 16.dp
+    val slipStripe = 14.dp
+    val corrugation = 13.dp
+    val plateEdge = 4.dp
+    val openingFrame = 4.dp
+    val openingLine = 3.dp
+    val openingInset = 7.dp
+    val openingMin = 96.dp
+    val openingShade = 14.dp
+    val openingDropX = 4.dp
+    val openingDropY = 5.dp
+    val tileTop = 8.dp
+
+    /** Largeur maximale de la porte (téléphone debout) et hauteur sous laquelle elle se couche. */
+    val doorMaxWidth = 520.dp
+    val doorWideMaxWidth = 980.dp
+    val doorLying = 520.dp
 }

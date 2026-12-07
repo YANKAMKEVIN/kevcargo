@@ -179,7 +179,7 @@ private fun WorldCard(
     val lockedState = stringResource(Res.string.world_locked_state)
     GameCard(
         onClick = onClick,
-        accent = if (world.isUnlocked) Color(world.accent).copy(alpha = 0.6f) else KevColors.Foam.copy(alpha = 0.16f),
+        band = if (world.isUnlocked) Color(world.accent) else KevColors.Tar,
         enabled = world.isUnlocked,
         modifier =
             Modifier
@@ -193,10 +193,20 @@ private fun WorldCard(
                 painterResource(worldArt(world.id)),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.width(Dimens.worldThumb).fillMaxHeight().alpha(if (world.isUnlocked) 1f else LOCKED_ALPHA),
+                modifier =
+                    Modifier
+                        .padding(
+                            top = Dimens.tileTop,
+                        ).width(Dimens.worldThumb)
+                        .fillMaxHeight()
+                        .alpha(if (world.isUnlocked) 1f else LOCKED_ALPHA),
             )
             Column(
-                Modifier.weight(1f).fillMaxHeight().padding(Spacing.m),
+                Modifier
+                    .weight(
+                        1f,
+                    ).fillMaxHeight()
+                    .padding(start = Spacing.m, end = Spacing.m, top = Dimens.tileTop + Spacing.xs, bottom = Spacing.s),
                 verticalArrangement = Arrangement.spacedBy(Spacing.xxs, Alignment.CenterVertically),
             ) {
                 Text(world.hour, style = KevTheme.type.label)
@@ -208,7 +218,7 @@ private fun WorldCard(
                     )
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                        Icon(KevIcons.Lock, contentDescription = null, tint = KevColors.FoamDim, modifier = Modifier.size(Dimens.star))
+                        Icon(KevIcons.Lock, contentDescription = null, tint = KevColors.LabelMuted, modifier = Modifier.size(Dimens.star))
                         Text(locked, style = KevTheme.type.bodySmall)
                     }
                 }

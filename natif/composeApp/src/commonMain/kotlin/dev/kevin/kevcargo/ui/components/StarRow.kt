@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import dev.kevin.kevcargo.ui.theme.Dimens
 import dev.kevin.kevcargo.ui.theme.KevColors
+import dev.kevin.kevcargo.ui.theme.LocalOnPaper
 import dev.kevin.kevcargo.ui.theme.Spacing
 import kotlinx.coroutines.delay
 
@@ -52,7 +53,7 @@ fun StarRow(
             Icon(
                 KevIcons.Star,
                 contentDescription = null,
-                tint = if (on) KevColors.Lantern else KevColors.Foam.copy(alpha = 0.22f),
+                tint = starTint(on, LocalOnPaper.current),
                 modifier =
                     Modifier.size(size).graphicsLayer {
                         val k = if (on) scale.value else OFF_SCALE
@@ -64,5 +65,18 @@ fun StarRow(
     }
 }
 
+/** Étoile gagnée : jaune de danger sur la nuit, orange de la tôle sur le papier, où le jaune ne se lit pas. */
+private fun starTint(
+    on: Boolean,
+    paper: Boolean,
+) = when {
+    on && paper -> KevColors.Sheet
+    on -> KevColors.Hazard
+    paper -> KevColors.LabelInk.copy(alpha = OFF_PAPER)
+    else -> KevColors.Foam.copy(alpha = OFF_NIGHT)
+}
+
 const val STAR_STEP_MS = 300L
+private const val OFF_PAPER = 0.18f
+private const val OFF_NIGHT = 0.22f
 private const val OFF_SCALE = 0.72f

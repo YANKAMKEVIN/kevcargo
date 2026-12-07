@@ -19,12 +19,27 @@
     </plurals>
 
     <!-- Titre -->
-    <string name="title_name">Cargo de nuit</string>
-    <string name="title_tagline">Range le quai avant l’aube</string>
-    <string name="title_play">Jouer</string>
+    <string name="title_brand">Kevcargo</string>
+    <string name="title_brand_kev">Kev</string>
+    <string name="title_brand_cargo">cargo</string>
+    <string name="title_container_code">BRMU 406012 7</string>
+    <string name="title_container_spec">45G1 · MAX 30 480 KG</string>
+    <string name="title_port_name">Port de Brumelune</string>
+    <string name="title_hour_description">Il est %1$s au port, %2$s</string>
+    <string name="title_opening">Un jeune docker en ciré jaune pousse une caisse sur le quai, au crépuscule</string>
+    <string name="title_load">Charger</string>
+    <string name="title_resume">Reprendre</string>
+    <string name="title_next">Quai %1$d · %2$s</string>
     <string name="title_quai">Quai %1$d</string>
-    <string name="title_resume">Reprendre · %1$s</string>
-    <string name="title_port">Le port</string>
+    <string name="title_port">Les quais</string>
+    <string name="title_stowed_none">%1$d quais à ranger</string>
+    <plurals name="title_stowed">
+        <item quantity="one">%1$d sur %2$d rangé</item>
+        <item quantity="other">%1$d sur %2$d rangés</item>
+    </plurals>
+    <string name="title_stars">★ %1$d / %2$d</string>
+    <string name="title_stars_description">%1$d étoiles sur %2$d</string>
+    <string name="title_first_hint">Glisse le doigt pour pousser les caisses</string>
     <string name="title_daily">Quai du jour</string>
     <string name="title_daily_done">Quai du jour rangé</string>
     <string name="title_footnote">Sans pub, sans compte · v%1$s</string>

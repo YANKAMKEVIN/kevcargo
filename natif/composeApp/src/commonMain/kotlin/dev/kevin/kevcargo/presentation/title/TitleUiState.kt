@@ -1,5 +1,9 @@
 package dev.kevin.kevcargo.presentation.title
 
+import dev.kevin.kevcargo.domain.model.Progress
+import dev.kevin.kevcargo.domain.progress.Manifest
+import dev.kevin.kevcargo.domain.progress.Manifests
+
 /** Résumé du chargement du cargo à quai (la prochaine récompense, toujours visible). */
 data class PortSummary(
     val onDeck: Int = 0,
@@ -30,6 +34,10 @@ data class TitleUiState(
     val dailyName: String = "",
     val isDailyDone: Boolean = false,
     val version: String = "",
+    /** Ce que la porte du conteneur affiche : heure et monde du port, prochain quai, quais rangés, étoiles. */
+    val manifest: Manifest = Manifests.of(Progress()),
+    /** Animation réduite : l'heure du port ne clignote pas. */
+    val reducedMotion: Boolean = false,
 )
 
 sealed interface TitleEvent {
