@@ -20,6 +20,8 @@ Chaque quai est **prouvé soluble** : un solveur (recherche en largeur, optimale
 
 **La nuit sur le quai :** un voile de nuit couvre le port (de plus en plus sombre jusqu'aux Écluses, puis l'aube approche au Phare). Kev porte sa lanterne, chaque lanterne du quai s'embrase quand une caisse s'y pose (éclat, onde lumineuse, vibration), et le voile se lève comme une aube quand le quai est rangé.
 
+**Les lanternes de fer (version 1.3) :** chaque cible est une vraie lanterne posée au sol, éteinte (verre sombre, braise), entourée de chevrons qui invitent à pousser. Quand une caisse s'y pose, la lanterne monte sur la caisse et s'embrase : la cible se lit par sa forme, pas seulement par sa couleur. Kev marche (les bottes alternent), tend les bras quand il pousse, fait « o » sous l'effort et tient sa lanterne à la main. Sur ordinateur, le plateau est plus grand (cases jusqu'à 104 px).
+
 ## Commandes
 
 - Flèches, ZQSD ou WASD ; Z / Retour arrière : annuler ; R : recommencer ; H : indice
