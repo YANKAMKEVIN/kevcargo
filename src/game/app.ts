@@ -16,7 +16,8 @@ import { gatesOpen, goalsCovered } from '../sim/state';
 import { HintService } from '../solver/hint';
 import { $ } from '../ui/dom';
 import { hudCounters, hudLevel } from '../ui/hud';
-import { closeModal, isModalOpen, showEnding, showIntro, showSettings, showWin, toast } from '../ui/overlays';
+import { closeModal, isModalOpen, retirerTampon, showEnding, showIntro, showSettings, showWin, tamponner, toast } from '../ui/overlays';
+import { DELAI_CARTE, delaiTampon } from '../render/tampon';
 import { renderLevels, renderTitle, renderWorlds } from '../ui/screens';
 import type { ScreenCallbacks } from '../ui/screens';
 import { Session } from './session';
@@ -159,6 +160,7 @@ export class App {
 
   startLevel(def: LevelDef): void {
     window.clearTimeout(this.winTimer);
+    retirerTampon();
     closeModal();
     this.world = def.world;
     this.session = new Session(def);
@@ -288,14 +290,22 @@ export class App {
     const res = recordWin(this.save, def.id, s.moves, s.pushes, def.optimal.length, s.hints);
     this.persist();
     this.winTimer = window.setTimeout(() => {
-      this.renderer.cheer();
+      const n = this.renderer.cheer();
       this.audio.play('victoire');
       this.vibrate(40);
+      this.winTimer = window.setTimeout(() => {
+        if (this.session !== s) return;
+        this.audio.play('tampon');
+        this.vibrate(60);
+        this.renderer.bump();
+        tamponner($('#jeu'), def.name);
+      }, delaiTampon(n));
     }, 260);
     const next = nextLevel(def.id);
     const allDone = LEVELS.every((l) => this.save.quais[l.id]);
     this.winTimer = window.setTimeout(() => {
       if (this.session !== s) return;
+      retirerTampon();
       const after = () => {
         showWin({ name: def.name, moves: s.moves, pushes: s.pushes, optimal: def.optimal.length, stars: res.record.stars, record: res.improved, first: res.first, hints: s.hints, hasNext: !!next }, {
           next: () => next && this.startLevel(next),
@@ -308,7 +318,7 @@ export class App {
         this.persist();
         showEnding(totalStars(this.save), MAX_STARS, after);
       } else after();
-    }, 1100);
+    }, DELAI_CARTE);
   }
 
   private loop(now: number): void {

@@ -129,3 +129,18 @@ export function toast(text: string, ms = 2200): void {
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => t.classList.remove('visible'), ms);
 }
+
+/** Tampon du port « QUAI RANGÉ » qui claque sur le plateau à la fin d'un quai, sans bloquer la main. */
+export function tamponner(ecran: HTMLElement, nom: string): void {
+  retirerTampon();
+  const el = h('div', { class: 'tampon-port', 'aria-hidden': 'true' },
+    h('span', { class: 'tampon-haut' }, 'Port de Kev · contrôlé'),
+    h('strong', {}, 'Quai rangé'),
+    h('span', { class: 'tampon-bas' }, nom));
+  ecran.append(el);
+  window.setTimeout(() => el.remove(), 2600);
+}
+
+export function retirerTampon(): void {
+  document.querySelectorAll('.tampon-port').forEach((e) => e.remove());
+}

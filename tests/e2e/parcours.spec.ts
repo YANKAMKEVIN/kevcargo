@@ -110,3 +110,27 @@ test('une sauvegarde abîmée est restaurée depuis la copie de secours', async 
   await expect(page.locator('#toast')).toContainText('copie de secours');
   await expect(page.locator('#btn-jouer .eti-nom')).toHaveText('Reprendre');
 });
+
+test('fin de quai : cascade des lanternes, tampon du port, puis la carte', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#btn-jouer');
+  await page.click('#btn-intro-ok');
+  await page.evaluate(() => window.__kevcargo.start('2-3'));
+  await page.click('#btn-intro-ok', { timeout: 1500 }).catch(() => undefined);
+  const sol = await page.evaluate(() => window.__kevcargo.solution('2-3'));
+  await page.evaluate((s) => window.__kevcargo.queue(s), sol);
+  await page.waitForFunction(() => window.__kevcargo.solved(), undefined, { timeout: 60_000 });
+  // Le tampon claque d'abord, sur le plateau, sans bloquer la main ; la carte n'est pas encore là.
+  const tampon = page.locator('.tampon-port');
+  await expect(tampon).toBeVisible({ timeout: 3000 });
+  await expect(tampon).toContainText('Quai rangé');
+  await expect(tampon).toContainText('Butée');
+  await expect(tampon).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('#victoire-titre')).toBeHidden();
+  // Toutes les lanternes du quai sont allumées pendant la fête.
+  const goals = await page.evaluate(() => window.__kevcargo.lit());
+  expect(goals).toBeGreaterThanOrEqual(2);
+  // Puis la carte arrive, et le tampon s'efface.
+  await expect(page.locator('#victoire-titre')).toBeVisible({ timeout: 4000 });
+  await expect(tampon).toHaveCount(0, { timeout: 3000 });
+});
