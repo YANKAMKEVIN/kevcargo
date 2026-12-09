@@ -22,6 +22,8 @@ Chaque quai est **prouvé soluble** : un solveur (recherche en largeur, optimale
 
 **Les lanternes de fer (version 1.3) :** chaque cible est une vraie lanterne posée au sol, éteinte (verre sombre, braise), entourée de chevrons qui invitent à pousser. Quand une caisse s'y pose, la lanterne monte sur la caisse et s'embrase : la cible se lit par sa forme, pas seulement par sa couleur. Kev marche (les bottes alternent), tend les bras quand il pousse, fait « o » sous l'effort et tient sa lanterne à la main. Sur ordinateur, le plateau est plus grand (cases jusqu'à 104 px).
 
+**Le tampon du port (version 1.4) :** quand le quai est rangé, les lanternes se rallument une à une de gauche à droite, puis le tampon rouge « QUAI RANGÉ » de la capitainerie s'abat sur le plateau (coup sourd, vibration, petite secousse). La carte de victoire n'arrive qu'après, à 2 s : on voit d'abord ce qu'on a accompli.
+
 ## Commandes
 
 - Flèches, ZQSD ou WASD ; Z / Retour arrière : annuler ; R : recommencer ; H : indice

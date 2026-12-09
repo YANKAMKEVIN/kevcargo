@@ -6,6 +6,7 @@ import type { MoveResult } from '../sim/rules';
 import { gatesOpen } from '../sim/state';
 import type { GameState } from '../sim/state';
 import { drawContainer, drawIceCrate, drawPlanks, drawWallBlock, drawWoodCrate, rgba } from './painter';
+import { CASCADE_PAS, ordreCascade } from './tampon';
 import { bloom, dawnLift, drawRing, NightLayer, nightDepth, type Light } from './lighting';
 import { Particles } from './particles';
 import { drawDocker, drawGate, drawPlate, drawPontoon, drawWater } from './props';
@@ -239,10 +240,23 @@ export class BoardRenderer {
     });
   }
 
-  cheer(): void {
-    this.cheerAt = performance.now();
-    if (!this.def || !this.pal) return;
-    for (const g of this.def.level.goals) this.dust(g, this.pal.accent, 10, 'etincelle');
+  /**
+   * Quai rangé : les lanternes se rallument une à une de gauche à droite (éclat, onde, étincelles),
+   * pendant que le voile de nuit se lève. Renvoie le nombre de lanternes de la cascade.
+   */
+  cheer(): number {
+    const now = performance.now();
+    this.cheerAt = now;
+    if (!this.def || !this.pal) return 0;
+    const goals = this.def.level.goals;
+    ordreCascade(goals.map((g) => ({ x: this.cx(g), y: this.cy(g) }))).forEach((i, k) => {
+      const g = goals[i] as number;
+      const at = now + (this.reducedMotion ? 0 : k * CASCADE_PAS);
+      this.litSince.set(g, at);
+      this.rings.push({ cell: g, at });
+      window.setTimeout(() => { if (this.pal) this.dust(g, this.pal.accent, 12, 'etincelle'); }, at - now);
+    });
+    return goals.length;
   }
 
   bump(): void {
@@ -319,6 +333,7 @@ export class BoardRenderer {
     this.night.draw(ctx, W, H, depth, lights, pal.glow);
     if (this.reducedMotion) { this.rings = []; return; }
     this.rings = this.rings.filter((r) => {
+      if (now < r.at) return true;
       const p = at(this.cx(r.cell), this.cy(r.cell));
       return drawRing(ctx, p.x, p.y, s, now - r.at, pal.accent);
     });

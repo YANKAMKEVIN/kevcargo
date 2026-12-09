@@ -206,3 +206,29 @@ body.mouvement-reduit .plaque-heure { animation: none; }
   .etiquette.btn-principal { min-height: 58px; }
   .ouverture { min-height: 84px; }
 }
+
+/* ——— Tampon du port : « QUAI RANGÉ » claque sur le plateau à la fin d'un quai ——— */
+.tampon-port {
+  position: fixed; left: 50%; top: 46%; z-index: 9;
+  display: grid; justify-items: center; gap: 2px;
+  padding: 10px 22px 12px; min-width: 230px;
+  color: #d8342b; border: 4px double #d8342b; border-radius: 6px;
+  background: rgba(246, 239, 225, 0.12);
+  box-shadow: 0 0 0 2px rgba(216, 52, 43, 0.35), 0 12px 40px rgba(0, 0, 0, 0.45);
+  text-transform: uppercase; text-align: center; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  animation: tampon-frappe 0.26s linear both, tampon-part 0.5s ease-in 2.1s both;
+}
+.tampon-port strong { font: 400 clamp(2.1rem, 9vw, 3rem)/1 var(--titre); letter-spacing: 0.04em; text-shadow: 0 0 1px #d8342b, 0 2px 0 rgba(0, 0, 0, 0.35); }
+.tampon-port .tampon-haut, .tampon-port .tampon-bas { font: 700 0.72rem/1.2 var(--mono); letter-spacing: 0.12em; }
+.tampon-port .tampon-bas { border-top: 2px solid #d8342b; padding-top: 3px; width: 100%; }
+/* Même courbe que frappe() dans src/render/tampon.ts : tombe de haut, écrase, se pose. */
+@keyframes tampon-frappe {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) scale(2.4); }
+  20% { opacity: 1; }
+  55% { transform: translate(-50%, -50%) rotate(-8deg) scale(0.92); }
+  80%, 100% { opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+}
+@keyframes tampon-part { to { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .tampon-port { animation: none; } }
+.mouvement-reduit .tampon-port { animation: none; }
