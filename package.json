@@ -1,6 +1,6 @@
 {
   "name": "kevcargo",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Kevcargo : puzzle de caisses original au port de Brumelune, 60 quais vérifiés par solveur, jouable au doigt et au clavier.",
   "private": true,
   "type": "module",

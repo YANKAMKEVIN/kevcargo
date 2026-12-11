@@ -134,3 +134,34 @@ test('fin de quai : cascade des lanternes, tampon du port, puis la carte', async
   await expect(page.locator('#victoire-titre')).toBeVisible({ timeout: 4000 });
   await expect(tampon).toHaveCount(0, { timeout: 3000 });
 });
+
+test('bilan : Kev salue, les étoiles tombent une à une, la suite arrive en dernier', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#btn-jouer');
+  await page.click('#btn-intro-ok');
+  const sol = await page.evaluate(() => window.__kevcargo.solution('1-1'));
+  await page.evaluate((s) => window.__kevcargo.queue(s), sol);
+  await expect(page.locator('#victoire-titre')).toBeVisible({ timeout: 5000 });
+  const carte = page.locator('.carte-victoire');
+  await expect(carte).toHaveAttribute('data-pose', 'salut');
+  await expect(page.locator('.kev-main')).toBeVisible();
+  // Le gros bouton est là tout de suite, assez grand pour le pouce.
+  const bouton = await page.locator('#btn-suivant').boundingBox();
+  expect(bouton?.width ?? 0).toBeGreaterThanOrEqual(240);
+  expect(bouton?.height ?? 0).toBeGreaterThanOrEqual(52);
+  // La suite n'est pas encore là quand la carte s'ouvre ; elle arrive en dernier.
+  const suite = page.locator('.suite-quai');
+  await expect(suite).not.toHaveClass(/\bvu\b/);
+  await expect(page.locator('.grandes-etoiles .etoile.vu')).toHaveCount(3, { timeout: 3000 });
+  await expect(suite).toHaveClass(/\bvu\b/, { timeout: 3000 });
+  await expect(suite).toHaveText('Ensuite : 1-2 · Deux de plus');
+  await expect(page.locator('.verdict')).toHaveText('3 pas, autant que le solveur du port.');
+  await expect(page.locator('.chiffres strong').first()).toHaveText('3');
+  // Un quai moins bien rangé : Kev pousse encore, et la phrase chiffre l'écart.
+  await page.click('#btn-suivant');
+  const sol2 = await page.evaluate(() => window.__kevcargo.solution('1-2'));
+  await page.evaluate((s) => window.__kevcargo.queue(`LRLR${s}`), sol2);
+  await expect(page.locator('#victoire-titre')).toBeVisible({ timeout: 8000 });
+  await expect(carte).toHaveAttribute('data-pose', 'pousse');
+  await expect(page.locator('.verdict')).toContainText('à gagner pour trois étoiles', { timeout: 3000 });
+});

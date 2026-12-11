@@ -6,6 +6,7 @@ import '@fontsource/nunito/700.css';
 import '@fontsource/nunito/800.css';
 import './ui/styles.css';
 import './ui/conteneur.css';
+import './ui/bilan.css';
 import { App } from './game/app';
 import type { KeyValueStore } from './save/save';
 import { memoryStore } from './save/save';

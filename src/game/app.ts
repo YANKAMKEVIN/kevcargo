@@ -307,10 +307,17 @@ export class App {
       if (this.session !== s) return;
       retirerTampon();
       const after = () => {
-        showWin({ name: def.name, moves: s.moves, pushes: s.pushes, optimal: def.optimal.length, stars: res.record.stars, record: res.improved, first: res.first, hints: s.hints, hasNext: !!next }, {
+        const reduit = this.save.settings.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        showWin({
+          id: def.id, world: def.world, name: def.name, moves: s.moves, pushes: s.pushes, optimal: def.optimal.length,
+          stars: res.record.stars, record: res.improved, first: res.first, hints: s.hints, hasNext: !!next,
+          suite: next ? { id: next.id, name: next.name, world: next.world } : undefined, reduit,
+        }, {
           next: () => next && this.startLevel(next),
           replay: () => this.startLevel(def),
           list: () => this.show('quais'),
+          etoile: (i) => { this.audio.play('etoile', i); this.vibrate(10 + i * 6); },
+          suite: () => this.audio.play('clic'),
         });
       };
       if (allDone && !this.save.endingSeen) {
