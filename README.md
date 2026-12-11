@@ -24,6 +24,8 @@ Chaque quai est **prouvé soluble** : un solveur (recherche en largeur, optimale
 
 **Le tampon du port (version 1.4) :** quand le quai est rangé, les lanternes se rallument une à une de gauche à droite, puis le tampon rouge « QUAI RANGÉ » de la capitainerie s'abat sur le plateau (coup sourd, vibration, petite secousse). La carte de victoire n'arrive qu'après, à 2 s : on voit d'abord ce qu'on a accompli.
 
+**Kev salue (version 1.5) :** la carte de fin de quai est devenue un vrai bilan. Kev apparaît en médaillon : il salue de la main quand le quai est parfait, il pousse encore sa caisse sinon. Il annonce un titre qui nomme la performance (8 titres : « Pile au solveur ! », « Nouveau record ! », « Bien rangé ! »…). Puis les éléments arrivent en file, toutes les 300 ms : les étoiles tombent une à une avec un tintement qui monte, les compteurs défilent, une phrase chiffre l'écart avec le solveur, et la suite (« Ensuite : 1-2 · Deux de plus », ou le monde qui s'ouvre) arrive en dernier. Le gros bouton « Quai suivant » est là dès le début. En mouvement réduit, tout arrive d'un coup.
+
 ## Commandes
 
 - Flèches, ZQSD ou WASD ; Z / Retour arrière : annuler ; R : recommencer ; H : indice

@@ -1,5 +1,5 @@
 /** Sons synthétisés (aucun fichier) : WebAudio, démarré au premier geste. */
-export type Sfx = 'pas' | 'pousse' | 'glisse' | 'plouf' | 'vanne' | 'lanterne' | 'victoire' | 'annule' | 'bloque' | 'clic' | 'tampon';
+export type Sfx = 'pas' | 'pousse' | 'glisse' | 'plouf' | 'vanne' | 'lanterne' | 'victoire' | 'annule' | 'bloque' | 'clic' | 'tampon' | 'etoile';
 
 export class AudioEngine {
   private ctx: AudioContext | null = null;
@@ -106,6 +106,8 @@ export class AudioEngine {
       case 'victoire': [523, 659, 784, 1047, 1319].forEach((f, i) => { this.tone(f, 0.7, 'triangle', 0.18, i * 0.09); this.tone(f / 2, 0.8, 'sine', 0.08, i * 0.09); }); break;
       case 'annule': this.tone(520, 0.08, 'sine', 0.12, 0, this.sfxGain, 0.6); break;
       case 'bloque': this.tone(90, 0.09, 'square', 0.06); break;
+      // Étoile qui tombe sur la carte : tintement qui monte d'une quinte à chaque étoile.
+      case 'etoile': { const f = [784, 1047, 1319][arg] ?? 1319; this.tone(f, 0.35, 'triangle', 0.16); this.tone(f * 1.5, 0.25, 'sine', 0.05, 0.03); break; }
       case 'clic': this.tone(880, 0.05, 'triangle', 0.1); break;
       // Tampon du port : coup sourd du bois sur le papier, puis le claquement de l'encre.
       case 'tampon': this.tone(70, 0.22, 'square', 0.22, 0, this.sfxGain, 0.5); this.hiss(0.12, 700, 1.2, 0.35); this.tone(140, 0.08, 'triangle', 0.12, 0.02); break;
